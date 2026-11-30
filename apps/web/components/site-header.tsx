@@ -9,7 +9,7 @@ export function SiteHeader() {
       <a className="brand" href="/" aria-label="Templinio home">
         <BrandMark />
         <span className="brand__name">Templinio</span>
-        <span className="brand__version">v0.1</span>
+        <span className="brand__version">v0.2</span>
       </a>
       <nav aria-label="Primary navigation" className="site-nav">
         <a href="/atlas">Atlas</a>
