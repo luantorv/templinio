@@ -18,22 +18,24 @@ const relationships = [
 describe("Constellation graph state", () => {
   it("parses and serializes supported URL filters", () => {
     const state = parseConstellationGraphState(
-      "?technology=b&kind=official-client-for&depth=2&relationship=b-c",
+      "?technology=b&kind=official-client-for&depth=2&relationship=b-c&event=event-b",
       new Set(["a", "b", "c", "d"]),
       new Set(["a-b", "b-c", "d-c"]),
+      new Set(["event-b"]),
     );
 
     expect(serializeConstellationGraphState(state)).toBe(
-      "?technology=b&kind=official-client-for&depth=2&relationship=b-c",
+      "?technology=b&kind=official-client-for&depth=2&relationship=b-c&event=event-b",
     );
   });
 
   it("drops unsupported URL values", () => {
     expect(
       parseConstellationGraphState(
-        "?technology=missing&kind=missing&depth=9&relationship=missing",
+        "?technology=missing&kind=missing&depth=9&relationship=missing&event=missing",
         new Set(["a"]),
         new Set(["a-b"]),
+        new Set(["event-a"]),
       ),
     ).toEqual(defaultConstellationGraphState);
   });

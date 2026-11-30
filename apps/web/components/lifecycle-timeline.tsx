@@ -2,7 +2,7 @@
 
 "use client";
 
-import type { Event as LifecycleEvent, ReleaseCycle } from "@templinio/schema";
+import type { Event as LifecycleEvent, HistoricalEvent, ReleaseCycle } from "@templinio/schema";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dateStatusLabels, eventTypeLabels } from "@/lib/lifecycle";
 
@@ -28,11 +28,13 @@ function eventPosition(date: string, start: number, end: number) {
 export function LifecycleTimeline({
   cycles,
   events,
+  historicalEvents,
   snapshotDate,
   technologyName,
 }: {
   cycles: ReleaseCycle[];
   events: LifecycleEvent[];
+  historicalEvents: HistoricalEvent[];
   snapshotDate: string;
   technologyName: string;
 }) {
@@ -57,8 +59,12 @@ export function LifecycleTimeline({
       visibleEventTypes.has(event.type),
   );
   const datedVisibleEvents = visibleEvents.filter((event) => event.date !== null);
+  const datedHistoricalEvents = historicalEvents
+    .filter((event) => event.date !== null)
+    .sort((first, second) => timestamp(first.date!) - timestamp(second.date!));
   const dateValues = [
     ...datedVisibleEvents.map((event) => timestamp(event.date!)),
+    ...datedHistoricalEvents.map((event) => timestamp(event.date!)),
     timestamp(snapshotDate),
   ];
   const firstYear = new Date(Math.min(...dateValues)).getUTCFullYear();
@@ -67,6 +73,7 @@ export function LifecycleTimeline({
   const rangeEnd = Date.UTC(lastYear + 1, 0, 1);
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
   const canvasWidth = Math.max(960, years.length * 120) * zoom;
+  const laneCount = selectedCycles.length + (historicalEvents.length > 0 ? 1 : 0);
 
   const unknownEventCount = visibleEvents.filter(({ date }) => date === null).length;
   const selectedEvent = events.find(({ id }) => id === selectedEventId);
@@ -214,17 +221,18 @@ export function LifecycleTimeline({
         </fieldset>
       </div>
 
-      {selectedCycles.length ? (
+      {selectedCycles.length || historicalEvents.length ? (
         <div className="timeline-chart" aria-label={`${technologyName} lifecycle timeline`}>
           <div className="timeline-labels" aria-hidden="true">
             <div className="timeline-labels__axis">Cycle</div>
+            {historicalEvents.length ? <div>Context<small>Constellation</small></div> : null}
             {selectedCycles.map((cycle) => <div key={cycle.id}>{cycle.name}{cycle.isLts ? <small>LTS</small> : null}</div>)}
           </div>
           <div className="timeline-viewport" ref={viewportRef} tabIndex={0}>
             <div
               className="timeline-canvas"
               style={{
-                height: `${AXIS_HEIGHT_REM + selectedCycles.length * LANE_HEIGHT_REM}rem`,
+                height: `${AXIS_HEIGHT_REM + laneCount * LANE_HEIGHT_REM}rem`,
                 width: `${canvasWidth}px`,
               }}
             >
@@ -252,6 +260,35 @@ export function LifecycleTimeline({
               >
                 <span>{cursorDate}</span>
               </div>
+              {historicalEvents.length ? (
+                <div className="timeline-lane timeline-lane--context">
+                  <span className="sr-only">Historical context</span>
+                  {datedHistoricalEvents.map((event, index) => {
+                    const start = eventPosition(event.date!, rangeStart, rangeEnd);
+                    const nextEvent = datedHistoricalEvents[index + 1];
+                    const end = nextEvent?.date
+                      ? eventPosition(nextEvent.date, rangeStart, rangeEnd)
+                      : 100;
+
+                    return (
+                      <a
+                        aria-label={`${event.title}: ${event.date}, open sourced historical context`}
+                        className={`timeline-event timeline-event--context timeline-event--type-context-${event.type}`}
+                        href={`/constellation?event=${encodeURIComponent(event.id)}#history-title`}
+                        key={event.id}
+                        style={{
+                          left: `${start}%`,
+                          width: `max(1.5rem, ${Math.max(end - start, 0)}%)`,
+                        }}
+                        title={`${event.title} · ${event.date}`}
+                      >
+                        <span className="timeline-event__hand" aria-hidden="true" />
+                        <span className="timeline-event__tick" aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                </div>
+              ) : null}
               {selectedCycles.map((cycle) => {
                 const laneEvents = visibleEvents
                   .filter((event) => event.releaseCycleId === cycle.id && event.date)
@@ -299,7 +336,7 @@ export function LifecycleTimeline({
       )}
 
       <div className="timeline-footnote">
-        <p>{unknownEventCount ? `${unknownEventCount} filtered milestone${unknownEventCount === 1 ? " has" : "s have"} no date and cannot be placed on the scale.` : "All filtered milestones have a published date."}</p>
+        <p>{unknownEventCount ? `${unknownEventCount} filtered milestone${unknownEventCount === 1 ? " has" : "s have"} no date and cannot be placed on the scale.` : "All filtered milestones have a published date."}{historicalEvents.length ? " The context lane links to separately sourced Constellation events." : ""}</p>
         <a href="#release-cycles">Use the complete table view</a>
       </div>
 

@@ -3,7 +3,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { constellationRelationships, constellationTechnologies } from "@/lib/constellation";
+import type {
+  constellationHistoricalEvents,
+  constellationRelationships,
+  constellationTechnologies,
+} from "@/lib/constellation";
 import {
   buildConstellationLayout,
   defaultConstellationGraphState,
@@ -15,6 +19,7 @@ import {
 
 type Relationship = (typeof constellationRelationships)[number];
 type Technology = (typeof constellationTechnologies)[number];
+type HistoricalEvent = (typeof constellationHistoricalEvents)[number];
 type RelationshipKind = Relationship["kind"];
 
 const kindLabels: Record<RelationshipKind, string> = {
@@ -34,24 +39,29 @@ function describeBoundary(
 export function ConstellationExplorer({
   relationships,
   technologies,
+  historicalEvents,
 }: {
   relationships: Relationship[];
   technologies: Technology[];
+  historicalEvents: HistoricalEvent[];
 }) {
   const technologyIds = useMemo(() => new Set(technologies.map(({ id }) => id)), [technologies]);
   const relationshipIds = useMemo(
     () => new Set(relationships.map(({ id }) => id)),
     [relationships],
   );
+  const eventIds = useMemo(() => new Set(historicalEvents.map(({ id }) => id)), [historicalEvents]);
   const [state, setState] = useState<ConstellationGraphState>(defaultConstellationGraphState);
 
   useEffect(() => {
     const readLocation = () =>
-      setState(parseConstellationGraphState(window.location.search, technologyIds, relationshipIds));
+      setState(
+        parseConstellationGraphState(window.location.search, technologyIds, relationshipIds, eventIds),
+      );
     readLocation();
     window.addEventListener("popstate", readLocation);
     return () => window.removeEventListener("popstate", readLocation);
-  }, [relationshipIds, technologyIds]);
+  }, [eventIds, relationshipIds, technologyIds]);
 
   const commitState = useCallback((next: ConstellationGraphState) => {
     setState(next);
@@ -74,6 +84,7 @@ export function ConstellationExplorer({
     [relationships, technologies],
   );
   const selectedRelationship = visibleRelationships.find(({ id }) => id === state.relationshipId);
+  const selectedEvent = historicalEvents.find(({ id }) => id === state.eventId);
 
   const edgePath = (relationship: Relationship) => {
     const from = positions[relationship.fromTechnologyId];
@@ -92,6 +103,7 @@ export function ConstellationExplorer({
               ...state,
               technologyId: event.target.value,
               relationshipId: null,
+              eventId: null,
             })}
           >
             <option value="all">All connected technologies</option>
@@ -108,6 +120,7 @@ export function ConstellationExplorer({
               ...state,
               kind: event.target.value as "all" | RelationshipKind,
               relationshipId: null,
+              eventId: null,
             })}
           >
             <option value="all">All relationship types</option>
@@ -124,6 +137,7 @@ export function ConstellationExplorer({
               ...state,
               depth: event.target.value === "2" ? 2 : 1,
               relationshipId: null,
+              eventId: null,
             })}
           >
             <option value="1">1 hop</option>
@@ -158,7 +172,7 @@ export function ConstellationExplorer({
           </defs>
           <g className="constellation-edges">
             {visibleRelationships.map((relationship) => {
-              const next = { ...state, relationshipId: relationship.id };
+              const next = { ...state, relationshipId: relationship.id, eventId: null };
               const selected = relationship.id === selectedRelationship?.id;
               return (
                 <a
@@ -185,7 +199,12 @@ export function ConstellationExplorer({
             {technologies.map((technology) => {
               const position = positions[technology.id];
               const active = visibleIds.has(technology.id);
-              const next = { ...state, technologyId: technology.id, relationshipId: null };
+              const next = {
+                ...state,
+                technologyId: technology.id,
+                relationshipId: null,
+                eventId: null,
+              };
               return (
                 <a
                   key={technology.id}
@@ -262,7 +281,11 @@ export function ConstellationExplorer({
               <button
                 type="button"
                 className="relationship-list__inspect"
-                onClick={() => commitState({ ...state, relationshipId: relationship.id })}
+                onClick={() => commitState({
+                  ...state,
+                  relationshipId: relationship.id,
+                  eventId: null,
+                })}
               >
                 Inspect edge
               </button>
@@ -270,6 +293,47 @@ export function ConstellationExplorer({
           ))}
         </div>
       )}
+
+      <section className="constellation-history" aria-labelledby="history-title">
+        <div className="constellation-history__heading">
+          <div>
+            <p className="technical-label">Historical context / Sourced events</p>
+            <h3 id="history-title">Forks, license changes, and milestones</h3>
+          </div>
+          <p>These events provide context; they are not lifecycle support events.</p>
+        </div>
+        {selectedEvent ? (
+          <article className="history-detail" aria-live="polite">
+            <p className="technical-label">Selected / {selectedEvent.typeLabel}</p>
+            <h4>{selectedEvent.title}</h4>
+            <p>{selectedEvent.summary}</p>
+            <dl>
+              <div><dt>Date</dt><dd><time dateTime={selectedEvent.date ?? undefined}>{selectedEvent.date ?? "Unknown"}</time> ({selectedEvent.dateStatus})</dd></div>
+              <div><dt>Technology</dt><dd>{selectedEvent.technologies.map((technology, index) => <span key={technology.id}>{index > 0 ? ", " : ""}<a href={`/atlas/${technology.id}`}>{technology.name}</a></span>)}</dd></div>
+              <div><dt>Evidence</dt><dd>{selectedEvent.sources.map((source, index) => <span key={source.id}>{index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a></span>)}</dd></div>
+            </dl>
+          </article>
+        ) : null}
+        <div className="history-list">
+          {historicalEvents.map((event) => (
+            <article className={state.eventId === event.id ? "history-list__selected" : undefined} key={event.id}>
+              <p className="technical-label">{event.typeLabel} / <time dateTime={event.date ?? undefined}>{event.date ?? "Unknown date"}</time></p>
+              <h4>{event.title}</h4>
+              <p>{event.summary}</p>
+              <button
+                type="button"
+                onClick={() => commitState({
+                  ...state,
+                  relationshipId: null,
+                  eventId: event.id,
+                })}
+              >
+                Inspect event
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

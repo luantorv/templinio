@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
   constellation,
+  constellationHistoricalEvents,
   constellationRelationships,
   constellationTechnologies,
 } from "@/lib/constellation";
@@ -33,6 +34,7 @@ export default function ConstellationPage() {
             <span>{constellationRelationships.length} relationships</span>
             <span>{constellationTechnologies.length} connected technologies</span>
             <span>{constellation.sources.length} first-party sources</span>
+            <span>{constellationHistoricalEvents.length} historical events</span>
           </div>
         </header>
 
@@ -50,6 +52,7 @@ export default function ConstellationPage() {
           <ConstellationExplorer
             relationships={constellationRelationships}
             technologies={constellationTechnologies}
+            historicalEvents={constellationHistoricalEvents}
           />
         </section>
 

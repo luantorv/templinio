@@ -10,7 +10,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
 import { catalog, dataset, getTechnologyRecord } from "@/lib/catalog";
-import { getTechnologyRelationships } from "@/lib/constellation";
+import {
+  getTechnologyHistoricalEvents,
+  getTechnologyRelationships,
+} from "@/lib/constellation";
 import { categoryLabels } from "@/lib/lifecycle";
 
 type TechnologyPageProps = {
@@ -45,6 +48,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
 
   const { technology, releaseCycles, events, sources } = record;
   const relationships = getTechnologyRelationships(technology.id);
+  const historicalEvents = getTechnologyHistoricalEvents(technology.id);
 
   return (
     <div id="top">
@@ -64,7 +68,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
               <div className="hero__actions">
                 <a className="button button--primary" href="#release-cycles">Inspect release cycles</a>
                 {relationships.length > 0 ? (
-                  <a className="button" href="/constellation#graph-title">
+                  <a className="button" href={`/constellation?technology=${technology.id}#graph-title`}>
                     Explore {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
                   </a>
                 ) : null}
@@ -125,6 +129,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
           <LifecycleTimeline
             cycles={releaseCycles}
             events={events}
+            historicalEvents={historicalEvents}
             snapshotDate={dataset.generatedAt.slice(0, 10)}
             technologyName={technology.name}
           />

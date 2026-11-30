@@ -1137,6 +1137,18 @@ tbody small {
   --timeline-event-color: var(--success);
 }
 
+.timeline-event--type-context-fork {
+  --timeline-event-color: var(--copper);
+}
+
+.timeline-event--type-context-license-change {
+  --timeline-event-color: var(--danger);
+}
+
+.timeline-event--type-context-milestone {
+  --timeline-event-color: var(--success);
+}
+
 .timeline-controls__selection-actions,
 .timeline-pan-controls {
   display: flex;
@@ -1332,6 +1344,15 @@ tbody small {
   background: transparent;
   cursor: pointer;
   transform: translateY(-50%);
+}
+
+a.timeline-event {
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline-lane--context {
+  background: color-mix(in srgb, var(--orbit) 4%, transparent);
 }
 
 .timeline-event__hand {
@@ -1868,6 +1889,97 @@ tbody small {
   color: var(--text-muted);
 }
 
+.constellation-history {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-7);
+}
+
+.constellation-history__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.65fr);
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.constellation-history__heading h3 {
+  margin-block: var(--space-3) 0;
+  font: 500 clamp(1.8rem, 4vw, 3rem)/1.05 var(--font-display);
+}
+
+.constellation-history__heading > p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.history-list article,
+.history-detail {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.history-list article.history-list__selected {
+  border-color: var(--signal);
+}
+
+.history-list h4,
+.history-detail h4 {
+  margin-block: var(--space-4) var(--space-3);
+  font: 500 1.25rem/1.2 var(--font-display);
+}
+
+.history-list article > p:not(.technical-label),
+.history-detail > p:not(.technical-label) {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.history-list button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--signal);
+  font: 500 0.75rem/1.4 var(--font-ui);
+  cursor: pointer;
+}
+
+.history-list button:hover,
+.history-list button:focus-visible {
+  text-decoration: underline;
+}
+
+.history-detail {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 5%, var(--surface));
+}
+
+.history-detail dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-5) 0;
+}
+
+.history-detail dt {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.history-detail dd {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+}
+
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -2027,7 +2139,16 @@ tbody small {
     grid-template-columns: 1fr;
   }
 
+  .constellation-history__heading,
+  .history-detail dl {
+    grid-template-columns: 1fr;
+  }
+
   .relationship-list {
+    grid-template-columns: 1fr;
+  }
+
+  .history-list {
     grid-template-columns: 1fr;
   }
 

@@ -7,6 +7,7 @@ export type ConstellationGraphState = {
   kind: "all" | RelationshipKind;
   depth: 1 | 2;
   relationshipId: string | null;
+  eventId: string | null;
 };
 
 type GraphRelationship = {
@@ -21,18 +22,21 @@ export const defaultConstellationGraphState: ConstellationGraphState = {
   kind: "all",
   depth: 1,
   relationshipId: null,
+  eventId: null,
 };
 
 export function parseConstellationGraphState(
   search: string,
   technologyIds: Set<string>,
   relationshipIds: Set<string>,
+  eventIds: Set<string>,
 ): ConstellationGraphState {
   const parameters = new URLSearchParams(search);
   const technology = parameters.get("technology");
   const kind = parameters.get("kind");
   const depth = parameters.get("depth");
   const relationship = parameters.get("relationship");
+  const event = parameters.get("event");
 
   return {
     technologyId: technology && technologyIds.has(technology) ? technology : "all",
@@ -43,6 +47,7 @@ export function parseConstellationGraphState(
     depth: depth === "2" ? 2 : 1,
     relationshipId:
       relationship && relationshipIds.has(relationship) ? relationship : null,
+    eventId: event && eventIds.has(event) ? event : null,
   };
 }
 
@@ -59,6 +64,9 @@ export function serializeConstellationGraphState(state: ConstellationGraphState)
   }
   if (state.relationshipId) {
     parameters.set("relationship", state.relationshipId);
+  }
+  if (state.eventId) {
+    parameters.set("event", state.eventId);
   }
   const query = parameters.toString();
   return query ? `?${query}` : "";

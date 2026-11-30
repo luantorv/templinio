@@ -9,6 +9,12 @@ export const relationshipKindLabels = {
   "official-client-for": "Official client for",
 } as const;
 
+export const historicalEventTypeLabels = {
+  fork: "Fork",
+  "license-change": "License change",
+  milestone: "Milestone",
+} as const;
+
 export const constellation = constellationDatasetSchemaFor(
   dataset.technologies.map(({ id }) => id),
 ).parse(snapshot);
@@ -22,6 +28,13 @@ export const constellationRelationships = constellation.relationships.map((relat
   fromTechnology: technologyById.get(relationship.fromTechnologyId)!,
   toTechnology: technologyById.get(relationship.toTechnologyId)!,
   sources: relationship.sourceIds.map((sourceId) => sourceById.get(sourceId)!),
+}));
+
+export const constellationHistoricalEvents = constellation.historicalEvents.map((event) => ({
+  ...event,
+  typeLabel: historicalEventTypeLabels[event.type],
+  technologies: event.technologyIds.map((technologyId) => technologyById.get(technologyId)!),
+  sources: event.sourceIds.map((sourceId) => sourceById.get(sourceId)!),
 }));
 
 const connectedTechnologyIds = new Set(
@@ -39,5 +52,11 @@ export function getTechnologyRelationships(technologyId: string) {
   return constellationRelationships.filter(
     ({ fromTechnologyId, toTechnologyId }) =>
       fromTechnologyId === technologyId || toTechnologyId === technologyId,
+  );
+}
+
+export function getTechnologyHistoricalEvents(technologyId: string) {
+  return constellationHistoricalEvents.filter(({ technologyIds }) =>
+    technologyIds.includes(technologyId),
   );
 }
