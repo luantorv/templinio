@@ -2,31 +2,34 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { constellationRelationships, constellationTechnologies } from "@/lib/constellation";
+import {
+  buildConstellationLayout,
+  defaultConstellationGraphState,
+  filterConstellationRelationships,
+  parseConstellationGraphState,
+  serializeConstellationGraphState,
+  type ConstellationGraphState,
+} from "@/lib/constellation-graph";
 
 type Relationship = (typeof constellationRelationships)[number];
 type Technology = (typeof constellationTechnologies)[number];
 type RelationshipKind = Relationship["kind"];
 
-const positions: Record<string, { x: number; y: number }> = {
-  nodejs: { x: 100, y: 55 },
-  python: { x: 100, y: 145 },
-  php: { x: 100, y: 235 },
-  ruby: { x: 100, y: 325 },
-  dotnet: { x: 100, y: 415 },
-  go: { x: 100, y: 505 },
-  rust: { x: 100, y: 595 },
-  django: { x: 100, y: 685 },
-  mysql: { x: 695, y: 110 },
-  mongodb: { x: 695, y: 365 },
-  kubernetes: { x: 695, y: 620 },
-};
-
 const kindLabels: Record<RelationshipKind, string> = {
   "framework-for": "Framework for",
   "official-client-for": "Official client for",
 };
+
+function describeBoundary(
+  label: string,
+  boundary: Relationship["validity"]["start"] | Relationship["validity"]["end"],
+) {
+  if (boundary.status === "ongoing") return `${label}: ongoing`;
+  if (boundary.status === "unknown") return `${label}: unknown`;
+  return `${label}: ${boundary.date} (${boundary.status})`;
+}
 
 export function ConstellationExplorer({
   relationships,
@@ -35,19 +38,30 @@ export function ConstellationExplorer({
   relationships: Relationship[];
   technologies: Technology[];
 }) {
-  const [technologyId, setTechnologyId] = useState("all");
-  const [kind, setKind] = useState<"all" | RelationshipKind>("all");
+  const technologyIds = useMemo(() => new Set(technologies.map(({ id }) => id)), [technologies]);
+  const relationshipIds = useMemo(
+    () => new Set(relationships.map(({ id }) => id)),
+    [relationships],
+  );
+  const [state, setState] = useState<ConstellationGraphState>(defaultConstellationGraphState);
+
+  useEffect(() => {
+    const readLocation = () =>
+      setState(parseConstellationGraphState(window.location.search, technologyIds, relationshipIds));
+    readLocation();
+    window.addEventListener("popstate", readLocation);
+    return () => window.removeEventListener("popstate", readLocation);
+  }, [relationshipIds, technologyIds]);
+
+  const commitState = useCallback((next: ConstellationGraphState) => {
+    setState(next);
+    const query = serializeConstellationGraphState(next);
+    window.history.pushState(null, "", `${window.location.pathname}${query}${window.location.hash}`);
+  }, []);
 
   const visibleRelationships = useMemo(
-    () =>
-      relationships.filter(
-        (relationship) =>
-          (kind === "all" || relationship.kind === kind) &&
-          (technologyId === "all" ||
-            relationship.fromTechnologyId === technologyId ||
-            relationship.toTechnologyId === technologyId),
-      ),
-    [kind, relationships, technologyId],
+    () => filterConstellationRelationships(relationships, state),
+    [relationships, state],
   );
   const visibleIds = new Set(
     visibleRelationships.flatMap(({ fromTechnologyId, toTechnologyId }) => [
@@ -55,13 +69,31 @@ export function ConstellationExplorer({
       toTechnologyId,
     ]),
   );
+  const positions = useMemo(
+    () => buildConstellationLayout(technologies.map(({ id }) => id), relationships),
+    [relationships, technologies],
+  );
+  const selectedRelationship = visibleRelationships.find(({ id }) => id === state.relationshipId);
+
+  const edgePath = (relationship: Relationship) => {
+    const from = positions[relationship.fromTechnologyId];
+    const to = positions[relationship.toTechnologyId];
+    return `M ${from.x + 55} ${from.y} C ${from.x + 145} ${from.y}, ${to.x - 145} ${to.y}, ${to.x - 58} ${to.y}`;
+  };
 
   return (
     <div className="constellation-explorer">
       <div className="constellation-controls">
         <label>
           <span>Focus technology</span>
-          <select value={technologyId} onChange={(event) => setTechnologyId(event.target.value)}>
+          <select
+            value={state.technologyId}
+            onChange={(event) => commitState({
+              ...state,
+              technologyId: event.target.value,
+              relationshipId: null,
+            })}
+          >
             <option value="all">All connected technologies</option>
             {technologies.map((technology) => (
               <option key={technology.id} value={technology.id}>{technology.name}</option>
@@ -71,17 +103,41 @@ export function ConstellationExplorer({
         <label>
           <span>Relationship type</span>
           <select
-            value={kind}
-            onChange={(event) => setKind(event.target.value as "all" | RelationshipKind)}
+            value={state.kind}
+            onChange={(event) => commitState({
+              ...state,
+              kind: event.target.value as "all" | RelationshipKind,
+              relationshipId: null,
+            })}
           >
             <option value="all">All relationship types</option>
             <option value="framework-for">Framework for</option>
             <option value="official-client-for">Official client for</option>
           </select>
         </label>
-        <p aria-live="polite">
-          {visibleRelationships.length} sourced relationship{visibleRelationships.length === 1 ? "" : "s"}
-        </p>
+        <label>
+          <span>Traversal depth</span>
+          <select
+            value={state.depth}
+            disabled={state.technologyId === "all"}
+            onChange={(event) => commitState({
+              ...state,
+              depth: event.target.value === "2" ? 2 : 1,
+              relationshipId: null,
+            })}
+          >
+            <option value="1">1 hop</option>
+            <option value="2">2 hops</option>
+          </select>
+        </label>
+        <div className="constellation-controls__status">
+          <p aria-live="polite">
+            {visibleRelationships.length} sourced relationship{visibleRelationships.length === 1 ? "" : "s"}
+          </p>
+          <button type="button" onClick={() => commitState(defaultConstellationGraphState)}>
+            Reset view
+          </button>
+        </div>
       </div>
 
       <div className="constellation-map">
@@ -92,36 +148,36 @@ export function ConstellationExplorer({
         >
           <title id="constellation-map-title">Technology relationship graph</title>
           <desc id="constellation-map-description">
-            Directed relationships between technologies in the Atlas catalog. The evidence list
-            following the graph contains the same visible relationships and their sources.
+            Directed relationships between technologies in the Atlas catalog. Select a line to
+            inspect its meaning, validity, and evidence.
           </desc>
           <defs>
             <marker id="constellation-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" />
             </marker>
           </defs>
-          <g className="constellation-edges" aria-hidden="true">
+          <g className="constellation-edges">
             {visibleRelationships.map((relationship) => {
-              const from = positions[relationship.fromTechnologyId];
-              const to = positions[relationship.toTechnologyId];
-              return relationship.kind === "framework-for" ? (
-                <path
+              const next = { ...state, relationshipId: relationship.id };
+              const selected = relationship.id === selectedRelationship?.id;
+              return (
+                <a
                   key={relationship.id}
-                  className={`constellation-edge constellation-edge--${relationship.kind}`}
-                  d={`M ${from.x + 55} ${from.y} C 330 ${from.y}, 330 ${to.y}, ${to.x + 58} ${to.y}`}
-                  fill="none"
-                  markerEnd="url(#constellation-arrow)"
-                />
-              ) : (
-                <line
-                  key={relationship.id}
-                  className={`constellation-edge constellation-edge--${relationship.kind}`}
-                  x1={from.x + 55}
-                  y1={from.y}
-                  x2={to.x - 58}
-                  y2={to.y}
-                  markerEnd="url(#constellation-arrow)"
-                />
+                  href={serializeConstellationGraphState(next)}
+                  aria-label={`Inspect ${relationship.fromTechnology.name} to ${relationship.toTechnology.name}: ${kindLabels[relationship.kind]}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    commitState(next);
+                  }}
+                >
+                  <path
+                    className={`constellation-edge constellation-edge--${relationship.kind}${selected ? " constellation-edge--selected" : ""}`}
+                    d={edgePath(relationship)}
+                    fill="none"
+                    markerEnd={relationship.direction === "directed" ? "url(#constellation-arrow)" : undefined}
+                  />
+                  <path className="constellation-edge-hit" d={edgePath(relationship)} fill="none" />
+                </a>
               );
             })}
           </g>
@@ -129,12 +185,17 @@ export function ConstellationExplorer({
             {technologies.map((technology) => {
               const position = positions[technology.id];
               const active = visibleIds.has(technology.id);
+              const next = { ...state, technologyId: technology.id, relationshipId: null };
               return (
                 <a
                   key={technology.id}
-                  href={`/atlas/${technology.id}`}
+                  href={serializeConstellationGraphState(next)}
                   className={active ? "constellation-node" : "constellation-node constellation-node--muted"}
-                  aria-label={`${technology.name}: open Atlas lifecycle record`}
+                  aria-label={`${technology.name}: focus graph on this technology`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    commitState(next);
+                  }}
                 >
                   <rect x={position.x - 55} y={position.y - 24} width="110" height="48" rx="4" />
                   <text x={position.x} y={position.y + 4} textAnchor="middle">{technology.name}</text>
@@ -151,26 +212,64 @@ export function ConstellationExplorer({
         <span>Arrows point toward the related platform or language.</span>
       </div>
 
-      <div className="relationship-list" aria-label="Visible relationship evidence">
-        {visibleRelationships.map((relationship) => (
-          <article key={relationship.id}>
-            <p className="technical-label">{kindLabels[relationship.kind]}</p>
-            <h3>
-              <a href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</a>
-              <span aria-hidden="true"> → </span>
-              <a href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</a>
-            </h3>
-            <p>{relationship.summary}</p>
-            <p className="relationship-list__sources">
-              Evidence: {relationship.sources.map((source, index) => (
-                <span key={source.id}>
-                  {index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a>
-                </span>
-              ))}
-            </p>
-          </article>
-        ))}
-      </div>
+      {selectedRelationship ? (
+        <article className="relationship-detail" aria-live="polite">
+          <div>
+            <p className="technical-label">Selected edge / {kindLabels[selectedRelationship.kind]}</p>
+            <h3>{selectedRelationship.fromTechnology.name} → {selectedRelationship.toTechnology.name}</h3>
+            <p>{selectedRelationship.summary}</p>
+          </div>
+          <dl>
+            <div><dt>Direction</dt><dd>{selectedRelationship.direction}</dd></div>
+            <div><dt>Validity</dt><dd>{describeBoundary("Start", selectedRelationship.validity.start)}; {describeBoundary("end", selectedRelationship.validity.end)}</dd></div>
+            <div>
+              <dt>Evidence</dt>
+              <dd>{selectedRelationship.sources.map((source, index) => (
+                <span key={source.id}>{index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a></span>
+              ))}</dd>
+            </div>
+          </dl>
+          <p className="relationship-detail__records">
+            Atlas records: <a href={`/atlas/${selectedRelationship.fromTechnology.id}`}>{selectedRelationship.fromTechnology.name}</a>
+            {" · "}<a href={`/atlas/${selectedRelationship.toTechnology.id}`}>{selectedRelationship.toTechnology.name}</a>
+          </p>
+        </article>
+      ) : null}
+
+      {visibleRelationships.length === 0 ? (
+        <div className="constellation-empty" role="status">
+          <h3>No relationships match this view.</h3>
+          <p>Reset the filters or choose another relationship type.</p>
+        </div>
+      ) : (
+        <div className="relationship-list" aria-label="Visible relationship evidence">
+          {visibleRelationships.map((relationship) => (
+            <article key={relationship.id}>
+              <p className="technical-label">{kindLabels[relationship.kind]}</p>
+              <h3>
+                <a href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</a>
+                <span aria-hidden="true"> → </span>
+                <a href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</a>
+              </h3>
+              <p>{relationship.summary}</p>
+              <p className="relationship-list__sources">
+                Evidence: {relationship.sources.map((source, index) => (
+                  <span key={source.id}>
+                    {index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a>
+                  </span>
+                ))}
+              </p>
+              <button
+                type="button"
+                className="relationship-list__inspect"
+                onClick={() => commitState({ ...state, relationshipId: relationship.id })}
+              >
+                Inspect edge
+              </button>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
