@@ -37,6 +37,7 @@ export function parseConstellationGraphState(
   const depth = parameters.get("depth");
   const relationship = parameters.get("relationship");
   const event = parameters.get("event");
+  const eventId = event && eventIds.has(event) ? event : null;
 
   return {
     technologyId: technology && technologyIds.has(technology) ? technology : "all",
@@ -46,8 +47,8 @@ export function parseConstellationGraphState(
         : "all",
     depth: depth === "2" ? 2 : 1,
     relationshipId:
-      relationship && relationshipIds.has(relationship) ? relationship : null,
-    eventId: event && eventIds.has(event) ? event : null,
+      !eventId && relationship && relationshipIds.has(relationship) ? relationship : null,
+    eventId,
   };
 }
 
@@ -62,7 +63,7 @@ export function serializeConstellationGraphState(state: ConstellationGraphState)
   if (state.technologyId !== "all" && state.depth !== 1) {
     parameters.set("depth", String(state.depth));
   }
-  if (state.relationshipId) {
+  if (state.relationshipId && !state.eventId) {
     parameters.set("relationship", state.relationshipId);
   }
   if (state.eventId) {
