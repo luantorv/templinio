@@ -47,6 +47,32 @@ describe("templinioDatasetSchema", () => {
     ).toThrow(/Unknown technology id/);
   });
 
+  it("rejects inconsistent Constellation validity windows", () => {
+    const invalid = structuredClone(constellationFixture) as unknown as {
+      relationships: Array<{
+        validity: {
+          start: { date: string | null; status: string };
+          end: { date: string | null; status: string };
+        };
+      }>;
+    };
+    invalid.relationships[0].validity.start = { date: "2026-01-01", status: "occurred" };
+    invalid.relationships[0].validity.end = { date: "2025-01-01", status: "occurred" };
+
+    expect(() =>
+      constellationDatasetSchemaFor(catalogFixture.technologies.map(({ id }) => id)).parse(invalid),
+    ).toThrow(/cannot end before it starts/);
+  });
+
+  it("rejects historical events with unknown technologies", () => {
+    const invalid = structuredClone(constellationFixture);
+    invalid.historicalEvents[0].technologyIds = ["missing-technology"];
+
+    expect(() =>
+      constellationDatasetSchemaFor(catalogFixture.technologies.map(({ id }) => id)).parse(invalid),
+    ).toThrow(/Unknown technology id/);
+  });
+
   it("deploys the canonical Constellation JSON Schema without drift", () => {
     expect(publicConstellationSchema).toEqual(canonicalConstellationSchema);
   });

@@ -17,11 +17,24 @@ from pipelines.templinio_etl.catalog import (
     normalize_catalog,
     publish_catalog,
 )
+from pipelines.templinio_etl.constellation import (
+    catalog_technology_ids,
+    publish_constellation,
+    render_constellation_markdown,
+)
 from pipelines.templinio_etl.io import fetch_product, load_json
 from pipelines.templinio_etl.normalize import normalize_endoflife_product
-from pipelines.templinio_etl.validate import DatasetValidationError, validate_dataset
+from pipelines.templinio_etl.validate import (
+    DatasetValidationError,
+    validate_constellation,
+    validate_dataset,
+)
 
 FIXTURE = Path(__file__).parents[2] / "data" / "fixtures" / "endoflife-date.nodejs.json"
+ROOT = Path(__file__).parents[2]
+CONSTELLATION = ROOT / "data" / "constellation.json"
+CONSTELLATION_SCHEMA = ROOT / "data" / "schemas" / "constellation.schema.json"
+CATALOG = ROOT / "apps" / "web" / "public" / "datasets" / "catalog.json"
 
 
 class EndOfLifePipelineTest(unittest.TestCase):
@@ -106,6 +119,53 @@ class EndOfLifePipelineTest(unittest.TestCase):
                         {"id": "nodejs", "description": "Duplicate."},
                     ]
                 }
+            )
+
+    def test_validates_and_renders_constellation(self) -> None:
+        constellation = load_json(CONSTELLATION)
+        catalog = load_json(CATALOG)
+
+        validate_constellation(constellation, catalog_technology_ids(catalog))
+        markdown = render_constellation_markdown(constellation, catalog)
+
+        self.assertIn("## Historical events", markdown)
+        self.assertIn("Valkey", markdown)
+        self.assertIn("| Ongoing |", markdown)
+
+    def test_rejects_an_invalid_constellation_validity_window(self) -> None:
+        constellation = load_json(CONSTELLATION)
+        relationship = constellation["relationships"][0]
+        relationship["validity"] = {
+            "start": {"date": "2026-01-01", "status": "occurred"},
+            "end": {"date": "2025-01-01", "status": "occurred"},
+        }
+
+        with self.assertRaisesRegex(DatasetValidationError, "end precedes start"):
+            validate_constellation(
+                constellation,
+                catalog_technology_ids(load_json(CATALOG)),
+            )
+
+    def test_publishes_constellation_from_canonical_data(self) -> None:
+        constellation = load_json(CONSTELLATION)
+        catalog = load_json(CATALOG)
+        schema = load_json(CONSTELLATION_SCHEMA)
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            destination = Path(temporary_directory)
+            publish_constellation(constellation, catalog, schema, destination)
+
+            self.assertEqual(
+                load_json(destination / "relationships" / "constellation.json"),
+                constellation,
+            )
+            self.assertEqual(
+                (destination / "relationships" / "constellation.md").read_text(),
+                render_constellation_markdown(constellation, catalog),
+            )
+            self.assertEqual(
+                load_json(destination / "schemas" / "constellation.schema.json"),
+                schema,
             )
 
     @patch("pipelines.templinio_etl.io.time.sleep")

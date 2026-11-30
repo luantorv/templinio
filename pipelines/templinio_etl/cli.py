@@ -8,9 +8,10 @@ import argparse
 from pathlib import Path
 
 from .catalog import load_catalog_products, normalize_catalog, publish_catalog
+from .constellation import catalog_technology_ids, publish_constellation
 from .io import fetch_product, fetch_products, load_json, publish_json
 from .normalize import normalize_endoflife_product
-from .validate import validate_dataset
+from .validate import validate_constellation, validate_dataset
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -33,6 +34,20 @@ def _parser() -> argparse.ArgumentParser:
     )
     catalog.add_argument("config", type=Path)
     catalog.add_argument("output", type=Path)
+
+    validate_constellation_command = commands.add_parser(
+        "validate-constellation", help="validate curated Constellation datasets"
+    )
+    validate_constellation_command.add_argument("catalog", type=Path)
+    validate_constellation_command.add_argument("input", type=Path, nargs="+")
+
+    constellation = commands.add_parser(
+        "publish-constellation", help="validate and publish Constellation data and schema"
+    )
+    constellation.add_argument("input", type=Path)
+    constellation.add_argument("catalog", type=Path)
+    constellation.add_argument("schema", type=Path)
+    constellation.add_argument("output", type=Path)
     return parser
 
 
@@ -50,6 +65,23 @@ def main() -> None:
         datasets = normalize_catalog(fetch_products(product_ids), products)
         publish_catalog(datasets, arguments.output)
         print(f"published: {len(datasets)} products to {arguments.output}")
+        return
+
+    if arguments.command == "validate-constellation":
+        technology_ids = catalog_technology_ids(load_json(arguments.catalog))
+        for input_path in arguments.input:
+            validate_constellation(load_json(input_path), technology_ids)
+            print(f"valid: {input_path}")
+        return
+
+    if arguments.command == "publish-constellation":
+        publish_constellation(
+            load_json(arguments.input),
+            load_json(arguments.catalog),
+            load_json(arguments.schema),
+            arguments.output,
+        )
+        print(f"published: {arguments.input} to {arguments.output}")
         return
 
     payload = (
