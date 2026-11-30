@@ -1429,7 +1429,7 @@ tbody small {
 .resource-grid,
 .limitations__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--border);
 }
 
@@ -1591,6 +1591,178 @@ tbody small {
   color: var(--signal);
 }
 
+.constellation-section {
+  padding-block-start: clamp(4rem, 8vw, 7rem);
+}
+
+.constellation-explorer {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.constellation-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 18rem)) 1fr;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.constellation-controls label {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.constellation-controls label > span {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.constellation-controls select {
+  min-height: 2.8rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 400 0.875rem/1.4 var(--font-ui);
+}
+
+.constellation-controls p {
+  justify-self: end;
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+  font: 400 0.72rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.constellation-map {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--orbit) 10%, transparent), transparent 32%),
+    radial-gradient(circle at 25% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 38%),
+    var(--surface);
+}
+
+.constellation-map svg {
+  display: block;
+  width: 100%;
+  min-width: 48rem;
+  height: auto;
+}
+
+.constellation-edge {
+  stroke: var(--orbit);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.constellation-edge--framework-for {
+  stroke: var(--accent);
+  stroke-dasharray: 7 5;
+}
+
+#constellation-arrow path {
+  fill: context-stroke;
+}
+
+.constellation-node rect {
+  fill: var(--surface-raised);
+  stroke: var(--outline);
+  stroke-width: 1;
+  transition: fill var(--motion-fast), stroke var(--motion-fast), opacity var(--motion-fast);
+}
+
+.constellation-node text {
+  fill: var(--text);
+  font: 500 0.75rem/1 var(--font-ui);
+  pointer-events: none;
+}
+
+.constellation-node:hover rect,
+.constellation-node:focus rect {
+  fill: color-mix(in srgb, var(--signal) 12%, var(--surface-raised));
+  stroke: var(--signal);
+}
+
+.constellation-node--muted rect,
+.constellation-node--muted text {
+  opacity: 0.28;
+}
+
+.constellation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  color: var(--text-muted);
+  font: 400 0.72rem/1.5 var(--font-mono);
+}
+
+.constellation-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.constellation-key {
+  display: inline-block;
+  width: 2rem;
+  height: 2px;
+  background: var(--orbit);
+}
+
+.constellation-key--framework {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px);
+}
+
+.relationship-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.relationship-list article {
+  min-height: 15rem;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.relationship-list .technical-label {
+  margin-block-end: var(--space-6);
+}
+
+.relationship-list h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.relationship-list h3 a {
+  text-decoration: none;
+}
+
+.relationship-list article > p:not(.technical-label) {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.relationship-list__sources {
+  margin-block-start: var(--space-5);
+  font: 400 0.72rem/1.6 var(--font-mono);
+}
+
+.relationship-list__sources a {
+  color: var(--signal);
+}
+
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -1652,6 +1824,10 @@ tbody small {
   }
 
   .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relationship-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1728,6 +1904,19 @@ tbody small {
   .section-heading {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+
+  .constellation-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .constellation-controls p {
+    justify-self: start;
+    margin-block-end: 0;
+  }
+
+  .relationship-list {
+    grid-template-columns: 1fr;
   }
 
   .technology-hero__layout {

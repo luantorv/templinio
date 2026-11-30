@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
 import { catalog, dataset, getTechnologyRecord } from "@/lib/catalog";
+import { getTechnologyRelationships } from "@/lib/constellation";
 import { categoryLabels } from "@/lib/lifecycle";
 
 type TechnologyPageProps = {
@@ -43,6 +44,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
   }
 
   const { technology, releaseCycles, events, sources } = record;
+  const relationships = getTechnologyRelationships(technology.id);
 
   return (
     <div id="top">
@@ -61,6 +63,11 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
               <p className="technology-hero__lead">{technology.description}</p>
               <div className="hero__actions">
                 <a className="button button--primary" href="#release-cycles">Inspect release cycles</a>
+                {relationships.length > 0 ? (
+                  <a className="button" href="/constellation#graph-title">
+                    Explore {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
+                  </a>
+                ) : null}
                 {technology.releasePolicyUrl ? (
                   <a className="button" href={technology.releasePolicyUrl} rel="noreferrer" target="_blank">
                     Release policy <span aria-hidden="true">↗</span>
@@ -78,6 +85,34 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         </header>
 
         <SupportPolicy technology={technology} />
+
+        {relationships.length > 0 ? (
+          <section className="section" aria-labelledby="relationships-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Constellation / Connected evidence</p>
+                <h2 id="relationships-title">Conceptual relationships</h2>
+              </div>
+              <p>These product-level edges are sourced claims, not version compatibility or transitive dependencies.</p>
+            </div>
+            <div className="relationship-list">
+              {relationships.map((relationship) => (
+                <article key={relationship.id}>
+                  <p className="technical-label">{relationship.kindLabel}</p>
+                  <h3>
+                    <a href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</a>
+                    <span aria-hidden="true"> → </span>
+                    <a href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</a>
+                  </h3>
+                  <p>{relationship.summary}</p>
+                  <p className="relationship-list__sources">
+                    Evidence: <a href={relationship.sources[0].url}>{relationship.sources[0].name}</a>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="section" aria-labelledby="timeline-title">
           <div className="section-heading">
