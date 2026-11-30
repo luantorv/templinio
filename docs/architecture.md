@@ -53,18 +53,21 @@ shows a freshness warning once that snapshot is 14 days old, including when no r
 
 ## Constellation boundary
 
-Constellation is a reviewed static dataset rather than an ETL output:
+Constellation is a reviewed static dataset with a deterministic publication step:
 
 ```text
-first-party documentation → curated relationship + source record
+first-party documentation → curated relation/event + source records
                                       ↓
                    schema + Atlas reference validation
                                       ↓
-                JSON/Markdown + static graph explorer
+             deterministic JSON/Markdown publication
+                                      ↓
+               graph + Atlas historical context lane
 ```
 
 Keeping `/relationships/constellation.json` separate from `/datasets/catalog.json` prevents the
 weekly lifecycle refresh from erasing curated claims. The web build validates both snapshots and
 their cross-dataset technology references before generating the graph. The interface provides an
-accessible evidence list for every filtered edge; no graph traversal is interpreted as an
-additional claim.
+accessible evidence list for every filtered edge, bounded one- or two-hop traversal, and
+shareable selections. Historical context remains separate from lifecycle support events. No
+graph traversal is interpreted as an additional claim or as a resolved package dependency.

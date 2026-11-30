@@ -24,6 +24,10 @@ Add tests for behavior changes. Dataset changes must include provenance and pass
 validator and the TypeScript schema. UI changes should be checked in both themes, at narrow and
 wide widths, with keyboard navigation and reduced motion enabled.
 
+Constellation changes belong in `data/constellation.json`; regenerate their public projections
+with `npm run constellation:publish`. A relationship must not be inferred from package resolution,
+and a historical event must remain distinct from Atlas lifecycle support events.
+
 ## Commits
 
 Use Conventional Commits and keep each commit focused on one coherent change. The subject must

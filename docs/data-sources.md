@@ -56,10 +56,14 @@ publishing its records.
 
 Conceptual relationships use first-party documentation and retain only a short original summary,
 the relationship identifiers, and attribution metadata. The initial snapshot uses Django,
-Kubernetes, MongoDB, and MySQL documentation. Their linked licenses or website terms describe the
-source material and do not relicense Templinio's summaries.
+Kubernetes, MongoDB, MySQL, Redis, and Linux Foundation material. Their linked licenses or website
+terms describe the source material and do not relicense Templinio's summaries.
 
 Relationship review must confirm that the source supports the exact direction and kind being
 recorded. Marketing associations, unsourced popularity claims, inferred transitive edges, and
 version compatibility are out of scope. Source retrieval dates are updated only when a person or
 automation has actually rechecked the page.
+
+Forks, license changes, and historical milestones follow the same source policy but are modeled
+as events rather than relationships. A historical event must identify its date status and source;
+it must not be presented as a release-support milestone or used to infer a dependency edge.
