@@ -21,6 +21,7 @@ type Relationship = (typeof constellationRelationships)[number];
 type Technology = (typeof constellationTechnologies)[number];
 type HistoricalEvent = (typeof constellationHistoricalEvents)[number];
 type RelationshipKind = Relationship["kind"];
+type EvidenceSource = Relationship["sources"][number];
 
 const kindLabels: Record<RelationshipKind, string> = {
   "framework-for": "Framework for",
@@ -34,6 +35,20 @@ function describeBoundary(
   if (boundary.status === "ongoing") return `${label}: ongoing`;
   if (boundary.status === "unknown") return `${label}: unknown`;
   return `${label}: ${boundary.date} (${boundary.status})`;
+}
+
+function EvidenceSourceList({ sources }: { sources: EvidenceSource[] }) {
+  return (
+    <ul className="constellation-source-list">
+      {sources.map((source) => (
+        <li key={source.id}>
+          <a href={source.url}>{source.name}</a>
+          <span>Reviewed <time dateTime={source.retrievedAt}>{source.retrievedAt.slice(0, 10)}</time></span>
+          <a href={source.licenseUrl}>{source.license}</a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function ConstellationExplorer({
@@ -243,9 +258,7 @@ export function ConstellationExplorer({
             <div><dt>Validity</dt><dd>{describeBoundary("Start", selectedRelationship.validity.start)}; {describeBoundary("end", selectedRelationship.validity.end)}</dd></div>
             <div>
               <dt>Evidence</dt>
-              <dd>{selectedRelationship.sources.map((source, index) => (
-                <span key={source.id}>{index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a></span>
-              ))}</dd>
+              <dd><EvidenceSourceList sources={selectedRelationship.sources} /></dd>
             </div>
           </dl>
           <p className="relationship-detail__records">
@@ -310,7 +323,7 @@ export function ConstellationExplorer({
             <dl>
               <div><dt>Date</dt><dd><time dateTime={selectedEvent.date ?? undefined}>{selectedEvent.date ?? "Unknown"}</time> ({selectedEvent.dateStatus})</dd></div>
               <div><dt>Technology</dt><dd>{selectedEvent.technologies.map((technology, index) => <span key={technology.id}>{index > 0 ? ", " : ""}<a href={`/atlas/${technology.id}`}>{technology.name}</a></span>)}</dd></div>
-              <div><dt>Evidence</dt><dd>{selectedEvent.sources.map((source, index) => <span key={source.id}>{index > 0 ? ", " : ""}<a href={source.url}>{source.name}</a></span>)}</dd></div>
+              <div><dt>Evidence</dt><dd><EvidenceSourceList sources={selectedEvent.sources} /></dd></div>
             </dl>
           </article>
         ) : null}

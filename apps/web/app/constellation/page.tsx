@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { ConstellationExplorer } from "@/components/constellation-explorer";
+import { DatasetFreshness } from "@/components/dataset-freshness";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -35,7 +36,9 @@ export default function ConstellationPage() {
             <span>{constellationTechnologies.length} connected technologies</span>
             <span>{constellation.sources.length} first-party sources</span>
             <span>{constellationHistoricalEvents.length} historical events</span>
+            <span>Snapshot <time dateTime={constellation.generatedAt}>{constellation.generatedAt.slice(0, 10)}</time></span>
           </div>
+          <DatasetFreshness generatedAt={constellation.generatedAt} />
         </header>
 
         <section className="section constellation-section" aria-labelledby="graph-title">
