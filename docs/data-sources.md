@@ -51,3 +51,15 @@ Before integration, document:
 
 If redistribution is unclear, keep the integration local or link to the source instead of
 publishing its records.
+
+## Constellation sources
+
+Conceptual relationships use first-party documentation and retain only a short original summary,
+the relationship identifiers, and attribution metadata. The initial snapshot uses Django,
+Kubernetes, MongoDB, and MySQL documentation. Their linked licenses or website terms describe the
+source material and do not relicense Templinio's summaries.
+
+Relationship review must confirm that the source supports the exact direction and kind being
+recorded. Marketing associations, unsourced popularity claims, inferred transitive edges, and
+version compatibility are out of scope. Source retrieval dates are updated only when a person or
+automation has actually rechecked the page.

@@ -50,3 +50,21 @@ A weekly GitHub Actions job starts from `staging`, runs the complete ETL and rep
 updates a dedicated branch and opens a pull request. It never writes directly to `staging` or
 `main`, so the committed snapshot remains the last reviewed valid publication. The web client
 shows a freshness warning once that snapshot is 14 days old, including when no redeploy occurred.
+
+## Constellation boundary
+
+Constellation is a reviewed static dataset rather than an ETL output:
+
+```text
+first-party documentation → curated relationship + source record
+                                      ↓
+                   schema + Atlas reference validation
+                                      ↓
+                JSON/Markdown + static graph explorer
+```
+
+Keeping `/relationships/constellation.json` separate from `/datasets/catalog.json` prevents the
+weekly lifecycle refresh from erasing curated claims. The web build validates both snapshots and
+their cross-dataset technology references before generating the graph. The interface provides an
+accessible evidence list for every filtered edge; no graph traversal is interpreted as an
+additional claim.

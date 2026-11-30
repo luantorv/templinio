@@ -1,4 +1,4 @@
-# Atlas data contract
+# Atlas and Constellation data contracts
 
 Atlas publishes the same validated snapshot in JSON and Markdown. JSON is the normative format;
 Markdown is a deterministic projection for reading and text-oriented tools.
@@ -9,6 +9,8 @@ Markdown is a deterministic projection for reading and text-oriented tools.
 - `/datasets/{technology-id}.json` and `.md` contain one technology.
 - `/schemas/templinio.schema.json` exposes the JSON Schema for independent validation.
 - `/llms.txt` lists canonical resources and the minimum temporal semantics an agent must preserve.
+- `/relationships/constellation.json` and `.md` publish the curated conceptual relationship graph.
+- `/schemas/constellation.schema.json` exposes its independent JSON Schema.
 
 ## Version 0.2.0
 
@@ -28,3 +30,20 @@ source, and every source records its retrieval timestamp, URL, and license metad
 The catalog is curated, not exhaustive. It retains a normalized subset of endoflife.date rather
 than mirroring the provider. Policy labels describe the stages published by the source, but do not
 model commercial eligibility, compatibility, or security posture.
+
+## Constellation version 0.1.0
+
+Constellation is a separate snapshot so the automated Atlas lifecycle refresh cannot overwrite
+human-curated relationship claims. Each directed relationship connects two stable Atlas
+technology identifiers, has one narrow kind and summary, and references at least one source in
+the same snapshot. The runtime validator additionally rejects self-links, duplicate relationship
+identifiers, dangling source references, and technology identifiers absent from Atlas.
+
+`framework-for` states that the source identifies one technology as a framework for the other.
+`official-client-for` states that the target project or vendor documents an officially maintained
+client or connector for the source technology. Direction communicates the phrase; it does not
+claim package dependency or runtime data flow.
+
+The graph is intentionally open-world. A missing edge means no claim is present in this curated
+snapshot, not that the technologies are incompatible. Edges do not compose, apply to every
+release cycle, or establish security impact.
