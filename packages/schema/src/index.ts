@@ -69,6 +69,77 @@ export const eventSchema = z.object({
   sourceIds: z.array(identifier).min(1),
 });
 
+export const relationshipKindSchema = z.enum(["framework-for", "official-client-for"]);
+
+export const relationshipSchema = z.object({
+  id: identifier,
+  fromTechnologyId: identifier,
+  toTechnologyId: identifier,
+  kind: relationshipKindSchema,
+  summary: z.string().min(1),
+  sourceIds: z.array(identifier).min(1),
+});
+
+export const constellationDatasetSchema = z
+  .object({
+    schemaVersion: z.literal("0.1.0"),
+    generatedAt: isoDateTime,
+    sources: z.array(sourceSchema).min(1),
+    relationships: z.array(relationshipSchema).min(1),
+  })
+  .superRefine((dataset, context) => {
+    const sourceIds = new Set(dataset.sources.map(({ id }) => id));
+    const relationshipIds = new Set<string>();
+
+    dataset.relationships.forEach((relationship, index) => {
+      if (relationshipIds.has(relationship.id)) {
+        context.addIssue({
+          code: "custom",
+          message: `Duplicate relationship id: ${relationship.id}`,
+          path: ["relationships", index, "id"],
+        });
+      }
+      relationshipIds.add(relationship.id);
+
+      if (relationship.fromTechnologyId === relationship.toTechnologyId) {
+        context.addIssue({
+          code: "custom",
+          message: "A relationship must connect two different technologies",
+          path: ["relationships", index],
+        });
+      }
+
+      relationship.sourceIds.forEach((id, sourceIndex) => {
+        if (!sourceIds.has(id)) {
+          context.addIssue({
+            code: "custom",
+            message: `Unknown source id: ${id}`,
+            path: ["relationships", index, "sourceIds", sourceIndex],
+          });
+        }
+      });
+    });
+  });
+
+export function constellationDatasetSchemaFor(technologyIds: Iterable<string>) {
+  const knownTechnologyIds = new Set(technologyIds);
+
+  return constellationDatasetSchema.superRefine((dataset, context) => {
+    dataset.relationships.forEach((relationship, index) => {
+      (["fromTechnologyId", "toTechnologyId"] as const).forEach((field) => {
+        const id = relationship[field];
+        if (!knownTechnologyIds.has(id)) {
+          context.addIssue({
+            code: "custom",
+            message: `Unknown technology id: ${id}`,
+            path: ["relationships", index, field],
+          });
+        }
+      });
+    });
+  });
+}
+
 export const templinioDatasetSchema = z
   .object({
     schemaVersion: z.literal("0.2.0"),
@@ -134,3 +205,6 @@ export type Technology = z.infer<typeof technologySchema>;
 export type ReleaseCycle = z.infer<typeof releaseCycleSchema>;
 export type Event = z.infer<typeof eventSchema>;
 export type TemplinioDataset = z.infer<typeof templinioDatasetSchema>;
+export type RelationshipKind = z.infer<typeof relationshipKindSchema>;
+export type Relationship = z.infer<typeof relationshipSchema>;
+export type ConstellationDataset = z.infer<typeof constellationDatasetSchema>;

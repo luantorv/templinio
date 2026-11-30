@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-11-30T21:00:00-03:00",
+  "sources": [
+    {
+      "id": "django-installation-docs",
+      "name": "Django documentation — How to install Django",
+      "url": "https://docs.djangoproject.com/en/6.0/topics/install/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "https://github.com/django/django/blob/main/LICENSE"
+    },
+    {
+      "id": "kubernetes-client-libraries",
+      "name": "Kubernetes documentation — Client libraries",
+      "url": "https://kubernetes.io/docs/reference/using-api/client-libraries/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "mongodb-official-drivers",
+      "name": "MongoDB documentation — Official drivers",
+      "url": "https://www.mongodb.com/docs/drivers/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "MongoDB website terms",
+      "licenseUrl": "https://www.mongodb.com/legal/terms-of-use"
+    },
+    {
+      "id": "mysql-connectors",
+      "name": "MySQL documentation — Connectors and APIs",
+      "url": "https://dev.mysql.com/doc/index-connectors.html",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "Oracle terms of use",
+      "licenseUrl": "https://www.oracle.com/legal/terms.html"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "django-framework-for-python",
+      "fromTechnologyId": "django",
+      "toTechnologyId": "python",
+      "kind": "framework-for",
+      "summary": "Django is a web framework for Python.",
+      "sourceIds": ["django-installation-docs"]
+    },
+    {
+      "id": "dotnet-official-client-for-kubernetes",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "summary": "Kubernetes officially maintains a .NET client library for its API.",
+      "sourceIds": ["kubernetes-client-libraries"]
+    },
+    {
+      "id": "go-official-client-for-kubernetes",
+      "fromTechnologyId": "go",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "summary": "Kubernetes officially maintains a Go client library for its API.",
+      "sourceIds": ["kubernetes-client-libraries"]
+    },
+    {
+      "id": "nodejs-official-client-for-kubernetes",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "summary": "Kubernetes officially maintains a JavaScript client library usable from Node.js.",
+      "sourceIds": ["kubernetes-client-libraries"]
+    },
+    {
+      "id": "python-official-client-for-kubernetes",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "summary": "Kubernetes officially maintains a Python client library for its API.",
+      "sourceIds": ["kubernetes-client-libraries"]
+    },
+    {
+      "id": "go-official-client-for-mongodb",
+      "fromTechnologyId": "go",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a Go driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "dotnet-official-client-for-mongodb",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a C# and .NET driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "nodejs-official-client-for-mongodb",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a Node.js driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "php-official-client-for-mongodb",
+      "fromTechnologyId": "php",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a PHP driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "python-official-client-for-mongodb",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a Python driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "ruby-official-client-for-mongodb",
+      "fromTechnologyId": "ruby",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a Ruby driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "rust-official-client-for-mongodb",
+      "fromTechnologyId": "rust",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "summary": "MongoDB officially supports a Rust driver.",
+      "sourceIds": ["mongodb-official-drivers"]
+    },
+    {
+      "id": "dotnet-official-client-for-mysql",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "summary": "MySQL publishes Connector/NET for .NET applications.",
+      "sourceIds": ["mysql-connectors"]
+    },
+    {
+      "id": "nodejs-official-client-for-mysql",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "summary": "MySQL publishes Connector/Node.js for Node.js applications.",
+      "sourceIds": ["mysql-connectors"]
+    },
+    {
+      "id": "python-official-client-for-mysql",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "summary": "MySQL publishes Connector/Python for Python applications.",
+      "sourceIds": ["mysql-connectors"]
+    }
+  ]
+}
