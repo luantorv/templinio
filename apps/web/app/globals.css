@@ -1906,6 +1906,12 @@ a.timeline-event {
   border: 1px solid var(--signal);
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--signal) 5%, var(--surface));
+  scroll-margin-block-start: var(--space-4);
+}
+
+.relationship-detail:focus {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
 }
 
 .relationship-detail h3 {

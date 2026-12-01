@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   constellationHistoricalEvents,
   constellationRelationships,
@@ -67,6 +67,7 @@ export function ConstellationExplorer({
   );
   const eventIds = useMemo(() => new Set(historicalEvents.map(({ id }) => id)), [historicalEvents]);
   const [state, setState] = useState<ConstellationGraphState>(defaultConstellationGraphState);
+  const relationshipDetailRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const readLocation = () =>
@@ -100,6 +101,22 @@ export function ConstellationExplorer({
   );
   const selectedRelationship = visibleRelationships.find(({ id }) => id === state.relationshipId);
   const selectedEvent = historicalEvents.find(({ id }) => id === state.eventId);
+
+  useEffect(() => {
+    if (!selectedRelationship || !relationshipDetailRef.current) return;
+
+    const detail = relationshipDetailRef.current;
+    const frame = window.requestAnimationFrame(() => {
+      detail.focus({ preventScroll: true });
+      detail.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedRelationship]);
 
   const edgePath = (relationship: Relationship) => {
     const from = positions[relationship.fromTechnologyId];
@@ -247,7 +264,13 @@ export function ConstellationExplorer({
       </div>
 
       {selectedRelationship ? (
-        <article className="relationship-detail" aria-live="polite">
+        <article
+          aria-live="polite"
+          className="relationship-detail"
+          id="selected-edge"
+          ref={relationshipDetailRef}
+          tabIndex={-1}
+        >
           <div>
             <p className="technical-label">Selected edge / {kindLabels[selectedRelationship.kind]}</p>
             <h3>{selectedRelationship.fromTechnology.name} → {selectedRelationship.toTechnology.name}</h3>
