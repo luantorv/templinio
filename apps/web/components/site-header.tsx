@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { BrandMark } from "./brand-mark";
+import { NavigationMenu } from "./navigation-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
@@ -13,9 +14,7 @@ export function SiteHeader() {
       </a>
       <nav aria-label="Primary navigation" className="site-nav">
         <a href="/atlas">Atlas</a>
-        <a href="/constellation">Constellation</a>
-        <a href="/resources">Resources</a>
-        <a href="/#foundation">Foundation</a>
+        <NavigationMenu />
         <ThemeToggle />
       </nav>
     </header>

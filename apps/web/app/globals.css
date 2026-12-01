@@ -170,7 +170,8 @@ a:hover {
   color: var(--text);
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -184,7 +185,9 @@ a:hover {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
   border-color: var(--signal);
   background: var(--surface-raised);
 }
@@ -192,6 +195,73 @@ a:hover {
 .theme-toggle__glyph {
   color: var(--accent);
   font-size: 1.1rem;
+}
+
+.navigation-menu {
+  position: relative;
+}
+
+.menu-toggle__glyph {
+  color: var(--signal);
+  font-size: 1rem;
+}
+
+.menu-toggle__chevron {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: transform var(--motion-fast);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+.navigation-menu__panel {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + var(--space-2)) 0 auto auto;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.navigation-menu__panel > p {
+  padding: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--text-muted);
+  font: 400 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navigation-menu__panel ul {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.navigation-menu__panel a {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navigation-menu__panel a:hover,
+.navigation-menu__panel a:focus-visible {
+  background: color-mix(in srgb, var(--signal) 8%, var(--surface-raised));
+}
+
+.navigation-menu__panel small {
+  color: var(--text-muted);
+  font: 400 0.7rem/1.4 var(--font-mono);
 }
 
 main {
@@ -2109,13 +2179,22 @@ a.timeline-event {
     padding-block: var(--space-3);
   }
 
-  .site-nav > a:not(:first-of-type) {
+  .theme-toggle__label,
+  .menu-toggle__label,
+  .menu-toggle__chevron,
+  .brand__version {
     display: none;
   }
 
-  .theme-toggle__label,
-  .brand__version {
-    display: none;
+  .site-nav {
+    gap: var(--space-2);
+  }
+
+  .menu-toggle,
+  .theme-toggle {
+    justify-content: center;
+    width: 44px;
+    padding-inline: 0;
   }
 
   .hero {
