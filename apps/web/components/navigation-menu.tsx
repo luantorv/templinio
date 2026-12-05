@@ -3,6 +3,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ExplorationLink } from "./exploration-link";
 
 const navigationItems = [
   { href: "/constellation", label: "Constellation", description: "Relationship graph" },
@@ -59,10 +60,10 @@ export function NavigationMenu() {
           <ul>
             {navigationItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={() => setOpen(false)}>
+                <ExplorationLink href={item.href} onClick={() => setOpen(false)}>
                   <span>{item.label}</span>
                   <small>{item.description}</small>
-                </a>
+                </ExplorationLink>
               </li>
             ))}
           </ul>

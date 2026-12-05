@@ -897,6 +897,21 @@ tbody small {
   text-transform: uppercase;
 }
 
+.catalog-selection,
+.exploration-context {
+  margin-block: var(--space-4);
+  color: var(--text-muted);
+  font: 400 0.875rem/1.6 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.catalog-selection a,
+.exploration-context a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

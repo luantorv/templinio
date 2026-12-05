@@ -30,6 +30,7 @@ export function explorationSearchForPath(pathname: string, search: string) {
 export function explorationHref(href: string, search: string) {
   const [pathAndQuery, hash] = href.split("#", 2);
   const [pathname, query] = pathAndQuery.split("?", 2);
+  if (pathname !== "/atlas" && pathname !== "/constellation" && !pathname.startsWith("/atlas/")) return href;
   const current = new URLSearchParams(search);
   const destination = new URLSearchParams(query);
   const parameters = new URLSearchParams();

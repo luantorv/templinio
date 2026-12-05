@@ -43,5 +43,8 @@ describe("shared exploration URLs", () => {
     expect(new URLSearchParams(search).get("other")).toBe("keep");
     expect(explorationHref("/atlas", search)).not.toContain("other=");
     expect(patchExplorationSearch("?q=node", { q: null })).toBe("");
+    expect(explorationHref("/resources", search)).toBe("/resources");
+    expect(explorationHref("/#foundation", search)).toBe("/#foundation");
+    expect(explorationHref("https://example.com", search)).toBe("https://example.com");
   });
 });

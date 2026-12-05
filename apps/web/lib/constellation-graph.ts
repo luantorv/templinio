@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { RelationshipKind } from "@templinio/schema";
+import { timelineQueryKeys } from "./exploration-url";
 
 export type ConstellationGraphState = {
   technologyId: string;
@@ -52,8 +53,12 @@ export function parseConstellationGraphState(
   };
 }
 
-export function serializeConstellationGraphState(state: ConstellationGraphState) {
-  const parameters = new URLSearchParams();
+export function serializeConstellationGraphState(state: ConstellationGraphState, search = "") {
+  const parameters = new URLSearchParams(search);
+  if ((parameters.get("technology") ?? "all") !== state.technologyId) {
+    timelineQueryKeys.forEach((key) => parameters.delete(key));
+  }
+  ["technology", "kind", "depth", "relationship", "event"].forEach((key) => parameters.delete(key));
   if (state.technologyId !== "all") {
     parameters.set("technology", state.technologyId);
   }

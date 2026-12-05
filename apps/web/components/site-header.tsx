@@ -3,6 +3,7 @@
 import { BrandMark } from "./brand-mark";
 import { NavigationMenu } from "./navigation-menu";
 import { ThemeToggle } from "./theme-toggle";
+import { ExplorationLink } from "./exploration-link";
 
 export function SiteHeader() {
   return (
@@ -13,7 +14,7 @@ export function SiteHeader() {
         <span className="brand__version">v0.2</span>
       </a>
       <nav aria-label="Primary navigation" className="site-nav">
-        <a href="/atlas">Atlas</a>
+        <ExplorationLink href="/atlas">Atlas</ExplorationLink>
         <NavigationMenu />
         <ThemeToggle />
       </nav>

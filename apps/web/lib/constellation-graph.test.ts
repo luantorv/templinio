@@ -52,6 +52,33 @@ describe("Constellation graph state", () => {
     ).toEqual(defaultConstellationGraphState);
   });
 
+  it("preserves catalog and timeline context while changing graph filters", () => {
+    const search = "?q=node&technology=a&cycles=a-1&zoom=2&cursor=2026-01-01";
+    const query = serializeConstellationGraphState({
+      ...defaultConstellationGraphState, technologyId: "a", kind: "framework-for", depth: 2,
+    }, search);
+    const parameters = new URLSearchParams(query);
+    expect(parameters.get("q")).toBe("node");
+    expect(parameters.get("cycles")).toBe("a-1");
+    expect(parameters.get("zoom")).toBe("2");
+    expect(parameters.get("cursor")).toBe("2026-01-01");
+    expect(parameters.get("kind")).toBe("framework-for");
+    expect(parameters.get("depth")).toBe("2");
+  });
+
+  it("drops the previous timeline when focusing another technology or resetting", () => {
+    const search = "?q=node&technology=a&cycles=a-1&zoom=2&milestone=a-release";
+    expect(serializeConstellationGraphState({ ...defaultConstellationGraphState, technologyId: "b" }, search))
+      .toBe("?q=node&technology=b");
+    expect(serializeConstellationGraphState(defaultConstellationGraphState, search)).toBe("?q=node");
+  });
+
+  it("retains a known technology with no curated edges as an empty view", () => {
+    const state = parseConstellationGraphState("?technology=isolated", new Set(["a", "isolated"]), new Set(["a-b"]), new Set());
+    expect(state.technologyId).toBe("isolated");
+    expect(filterConstellationRelationships(relationships, state)).toEqual([]);
+  });
+
   it("limits traversal depth around the focused technology", () => {
     expect(
       filterConstellationRelationships(relationships, {

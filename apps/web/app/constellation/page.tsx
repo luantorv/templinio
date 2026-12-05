@@ -5,6 +5,7 @@ import { ConstellationExplorer } from "@/components/constellation-explorer";
 import { DatasetFreshness } from "@/components/dataset-freshness";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { dataset } from "@/lib/catalog";
 import {
   constellation,
   constellationHistoricalEvents,
@@ -54,7 +55,7 @@ export default function ConstellationPage() {
           </div>
           <ConstellationExplorer
             relationships={constellationRelationships}
-            technologies={constellationTechnologies}
+            technologies={dataset.technologies}
             historicalEvents={constellationHistoricalEvents}
           />
         </section>

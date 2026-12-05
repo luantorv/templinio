@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type {
   constellationHistoricalEvents,
   constellationRelationships,
@@ -16,6 +16,8 @@ import {
   serializeConstellationGraphState,
   type ConstellationGraphState,
 } from "@/lib/constellation-graph";
+import { useExplorationSearch, writeExplorationSearch } from "@/lib/use-exploration-search";
+import { ExplorationLink } from "./exploration-link";
 
 type Relationship = (typeof constellationRelationships)[number];
 type Technology = (typeof constellationTechnologies)[number];
@@ -66,24 +68,17 @@ export function ConstellationExplorer({
     [relationships],
   );
   const eventIds = useMemo(() => new Set(historicalEvents.map(({ id }) => id)), [historicalEvents]);
-  const [state, setState] = useState<ConstellationGraphState>(defaultConstellationGraphState);
+  const search = useExplorationSearch();
+  const state = useMemo(
+    () => parseConstellationGraphState(search, technologyIds, relationshipIds, eventIds),
+    [search, technologyIds, relationshipIds, eventIds],
+  );
+  const selectedTechnology = technologies.find(({ id }) => id === state.technologyId);
   const relationshipDetailRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const readLocation = () =>
-      setState(
-        parseConstellationGraphState(window.location.search, technologyIds, relationshipIds, eventIds),
-      );
-    readLocation();
-    window.addEventListener("popstate", readLocation);
-    return () => window.removeEventListener("popstate", readLocation);
-  }, [eventIds, relationshipIds, technologyIds]);
-
-  const commitState = useCallback((next: ConstellationGraphState) => {
-    setState(next);
-    const query = serializeConstellationGraphState(next);
-    window.history.pushState(null, "", `${window.location.pathname}${query}${window.location.hash}`);
-  }, []);
+  const commitState = (next: ConstellationGraphState) => {
+    writeExplorationSearch(serializeConstellationGraphState(next, search));
+  };
 
   const visibleRelationships = useMemo(
     () => filterConstellationRelationships(relationships, state),
@@ -186,6 +181,14 @@ export function ConstellationExplorer({
         </div>
       </div>
 
+      {selectedTechnology ? (
+        <p className="exploration-context">
+          Selected technology: <ExplorationLink href={`/atlas/${selectedTechnology.id}#timeline-title`}>
+            {selectedTechnology.name} lifecycle
+          </ExplorationLink>{" · "}<ExplorationLink href="/atlas">Back to catalog</ExplorationLink>
+        </p>
+      ) : null}
+
       <div className="constellation-map">
         <svg
           viewBox="0 0 820 740"
@@ -209,9 +212,10 @@ export function ConstellationExplorer({
               return (
                 <a
                   key={relationship.id}
-                  href={serializeConstellationGraphState(next)}
+                  href={serializeConstellationGraphState(next, search)}
                   aria-label={`Inspect ${relationship.fromTechnology.name} to ${relationship.toTechnology.name}: ${kindLabels[relationship.kind]}`}
                   onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                     event.preventDefault();
                     commitState(next);
                   }}
@@ -230,6 +234,7 @@ export function ConstellationExplorer({
           <g className="constellation-nodes">
             {technologies.map((technology) => {
               const position = positions[technology.id];
+              if (!position) return null;
               const active = visibleIds.has(technology.id);
               const next = {
                 ...state,
@@ -240,10 +245,11 @@ export function ConstellationExplorer({
               return (
                 <a
                   key={technology.id}
-                  href={serializeConstellationGraphState(next)}
+                  href={serializeConstellationGraphState(next, search)}
                   className={active ? "constellation-node" : "constellation-node constellation-node--muted"}
                   aria-label={`${technology.name}: focus graph on this technology`}
                   onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                     event.preventDefault();
                     commitState(next);
                   }}
@@ -285,8 +291,8 @@ export function ConstellationExplorer({
             </div>
           </dl>
           <p className="relationship-detail__records">
-            Atlas records: <a href={`/atlas/${selectedRelationship.fromTechnology.id}`}>{selectedRelationship.fromTechnology.name}</a>
-            {" · "}<a href={`/atlas/${selectedRelationship.toTechnology.id}`}>{selectedRelationship.toTechnology.name}</a>
+            Atlas records: <ExplorationLink href={`/atlas/${selectedRelationship.fromTechnology.id}`}>{selectedRelationship.fromTechnology.name}</ExplorationLink>
+            {" · "}<ExplorationLink href={`/atlas/${selectedRelationship.toTechnology.id}`}>{selectedRelationship.toTechnology.name}</ExplorationLink>
           </p>
         </article>
       ) : null}
@@ -302,9 +308,9 @@ export function ConstellationExplorer({
             <article key={relationship.id}>
               <p className="technical-label">{kindLabels[relationship.kind]}</p>
               <h3>
-                <a href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</a>
+                <ExplorationLink href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</ExplorationLink>
                 <span aria-hidden="true"> → </span>
-                <a href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</a>
+                <ExplorationLink href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</ExplorationLink>
               </h3>
               <p>{relationship.summary}</p>
               <p className="relationship-list__sources">
@@ -345,7 +351,7 @@ export function ConstellationExplorer({
             <p>{selectedEvent.summary}</p>
             <dl>
               <div><dt>Date</dt><dd><time dateTime={selectedEvent.date ?? undefined}>{selectedEvent.date ?? "Unknown"}</time> ({selectedEvent.dateStatus})</dd></div>
-              <div><dt>Technology</dt><dd>{selectedEvent.technologies.map((technology, index) => <span key={technology.id}>{index > 0 ? ", " : ""}<a href={`/atlas/${technology.id}`}>{technology.name}</a></span>)}</dd></div>
+              <div><dt>Technology</dt><dd>{selectedEvent.technologies.map((technology, index) => <span key={technology.id}>{index > 0 ? ", " : ""}<ExplorationLink href={`/atlas/${technology.id}`}>{technology.name}</ExplorationLink></span>)}</dd></div>
               <div><dt>Evidence</dt><dd><EvidenceSourceList sources={selectedEvent.sources} /></dd></div>
             </dl>
           </article>

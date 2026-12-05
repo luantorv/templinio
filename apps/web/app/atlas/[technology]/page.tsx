@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DatasetFreshness } from "@/components/dataset-freshness";
+import { ExplorationLink } from "@/components/exploration-link";
 import { ExpandableEvents } from "@/components/expandable-events";
 import { ExpandableReleaseCycles } from "@/components/expandable-release-cycles";
 import { LifecycleTimeline } from "@/components/lifecycle-timeline";
@@ -58,7 +59,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
       <main id="main-content">
         <header className="technology-hero">
           <nav aria-label="Breadcrumb">
-            <a href="/atlas">Atlas</a><span aria-hidden="true">/</span><span>{technology.name}</span>
+            <ExplorationLink href="/atlas">Atlas</ExplorationLink><span aria-hidden="true">/</span><span>{technology.name}</span>
           </nav>
           <div className="technology-hero__layout">
             <div>
@@ -68,9 +69,9 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
               <div className="hero__actions">
                 <a className="button button--primary" href="#release-cycles">Inspect release cycles</a>
                 {relationships.length > 0 ? (
-                  <a className="button" href={`/constellation?technology=${technology.id}#graph-title`}>
+                  <ExplorationLink className="button" href={`/constellation?technology=${technology.id}#graph-title`}>
                     Explore {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
-                  </a>
+                  </ExplorationLink>
                 ) : null}
                 {technology.releasePolicyUrl ? (
                   <a className="button" href={technology.releasePolicyUrl} rel="noreferrer" target="_blank">
@@ -104,9 +105,9 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                 <article key={relationship.id}>
                   <p className="technical-label">{relationship.kindLabel}</p>
                   <h3>
-                    <a href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</a>
+                    <ExplorationLink href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</ExplorationLink>
                     <span aria-hidden="true"> → </span>
-                    <a href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</a>
+                    <ExplorationLink href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</ExplorationLink>
                   </h3>
                   <p>{relationship.summary}</p>
                   <p className="relationship-list__sources">
