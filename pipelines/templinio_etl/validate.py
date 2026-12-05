@@ -233,3 +233,165 @@ def _validate_sources(values: Any, known: set[str], location: str) -> None:
         _identifier(value, f"{location}[{index}]")
         if value not in known:
             raise DatasetValidationError(f"{location}[{index}]: unknown source")
+
+
+def _text(value: Any, location: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise DatasetValidationError(f"{location}: expected text")
+    return value
+
+
+def _relationship_boundary(
+    value: Any,
+    statuses: set[str],
+    location: str,
+) -> str | None:
+    if not isinstance(value, dict):
+        raise DatasetValidationError(f"{location}: expected an object")
+    _require_keys(value, {"date", "status"}, location)
+    if value["status"] not in statuses:
+        raise DatasetValidationError(f"{location}.status: invalid temporal status")
+    _date(value["date"], f"{location}.date")
+    requires_date = value["status"] in {"occurred", "estimated"}
+    if requires_date == (value["date"] is None):
+        raise DatasetValidationError(f"{location}: date and status disagree")
+    return value["date"]
+
+
+def validate_constellation(dataset: Any, technology_ids: set[str]) -> None:
+    """Validate curated conceptual relationships against a known Atlas catalog."""
+    if not isinstance(dataset, dict):
+        raise DatasetValidationError("constellation: expected an object")
+    _require_keys(
+        dataset,
+        {"schemaVersion", "generatedAt", "sources", "relationships", "historicalEvents"},
+        "constellation",
+    )
+    if dataset["schemaVersion"] != "0.2.0":
+        raise DatasetValidationError("constellation.schemaVersion: unsupported version")
+    _datetime(dataset["generatedAt"], "constellation.generatedAt")
+    for collection in ("sources", "relationships", "historicalEvents"):
+        if not isinstance(dataset[collection], list):
+            raise DatasetValidationError(f"constellation.{collection}: expected an array")
+    if not dataset["sources"] or not dataset["relationships"]:
+        raise DatasetValidationError("constellation: sources and relationships cannot be empty")
+
+    source_ids: set[str] = set()
+    for index, source in enumerate(dataset["sources"]):
+        location = f"constellation.sources[{index}]"
+        if not isinstance(source, dict):
+            raise DatasetValidationError(f"{location}: expected an object")
+        _require_keys(
+            source, {"id", "name", "url", "retrievedAt", "license", "licenseUrl"}, location
+        )
+        source_id = _identifier(source["id"], f"{location}.id")
+        if source_id in source_ids:
+            raise DatasetValidationError(f"{location}.id: duplicate id")
+        source_ids.add(source_id)
+        _text(source["name"], f"{location}.name")
+        _text(source["license"], f"{location}.license")
+        _url(source["url"], f"{location}.url")
+        _url(source["licenseUrl"], f"{location}.licenseUrl")
+        _datetime(source["retrievedAt"], f"{location}.retrievedAt")
+
+    relationship_ids: set[str] = set()
+    for index, relationship in enumerate(dataset["relationships"]):
+        location = f"constellation.relationships[{index}]"
+        if not isinstance(relationship, dict):
+            raise DatasetValidationError(f"{location}: expected an object")
+        _require_keys(
+            relationship,
+            {
+                "id",
+                "fromTechnologyId",
+                "toTechnologyId",
+                "kind",
+                "direction",
+                "summary",
+                "validity",
+                "sourceIds",
+            },
+            location,
+        )
+        relationship_id = _identifier(relationship["id"], f"{location}.id")
+        if relationship_id in relationship_ids:
+            raise DatasetValidationError(f"{location}.id: duplicate id")
+        relationship_ids.add(relationship_id)
+        from_id = _identifier(relationship["fromTechnologyId"], f"{location}.fromTechnologyId")
+        to_id = _identifier(relationship["toTechnologyId"], f"{location}.toTechnologyId")
+        if from_id == to_id:
+            raise DatasetValidationError(f"{location}: relationship cannot reference itself")
+        if from_id not in technology_ids or to_id not in technology_ids:
+            raise DatasetValidationError(f"{location}: unknown technology")
+        if relationship["kind"] not in {"framework-for", "official-client-for"}:
+            raise DatasetValidationError(f"{location}.kind: invalid relationship kind")
+        if relationship["direction"] not in {"directed", "symmetric"}:
+            raise DatasetValidationError(f"{location}.direction: invalid direction")
+        _text(relationship["summary"], f"{location}.summary")
+        validity = relationship["validity"]
+        if not isinstance(validity, dict):
+            raise DatasetValidationError(f"{location}.validity: expected an object")
+        _require_keys(validity, {"start", "end"}, f"{location}.validity")
+        start = _relationship_boundary(
+            validity["start"], {"occurred", "estimated", "unknown"}, f"{location}.validity.start"
+        )
+        end = _relationship_boundary(
+            validity["end"],
+            {"occurred", "estimated", "ongoing", "unknown"},
+            f"{location}.validity.end",
+        )
+        if start is not None and end is not None and start > end:
+            raise DatasetValidationError(f"{location}.validity: end precedes start")
+        _validate_sources(relationship["sourceIds"], source_ids, f"{location}.sourceIds")
+
+    historical_event_ids: set[str] = set()
+    for index, event in enumerate(dataset["historicalEvents"]):
+        location = f"constellation.historicalEvents[{index}]"
+        if not isinstance(event, dict):
+            raise DatasetValidationError(f"{location}: expected an object")
+        _require_keys(
+            event,
+            {
+                "id",
+                "technologyIds",
+                "type",
+                "title",
+                "summary",
+                "date",
+                "dateStatus",
+                "relatedEntities",
+                "sourceIds",
+            },
+            location,
+        )
+        event_id = _identifier(event["id"], f"{location}.id")
+        if event_id in historical_event_ids:
+            raise DatasetValidationError(f"{location}.id: duplicate id")
+        historical_event_ids.add(event_id)
+        if event["type"] not in {"fork", "license-change", "milestone"}:
+            raise DatasetValidationError(f"{location}.type: invalid historical event type")
+        _text(event["title"], f"{location}.title")
+        _text(event["summary"], f"{location}.summary")
+        _date(event["date"], f"{location}.date")
+        if event["dateStatus"] not in {"occurred", "estimated", "unknown"}:
+            raise DatasetValidationError(f"{location}.dateStatus: invalid date status")
+        if (event["date"] is None) != (event["dateStatus"] == "unknown"):
+            raise DatasetValidationError(f"{location}: unknown dates must be null and explicit")
+        if not isinstance(event["technologyIds"], list) or not event["technologyIds"]:
+            raise DatasetValidationError(f"{location}.technologyIds: expected a non-empty array")
+        for technology_index, technology_id in enumerate(event["technologyIds"]):
+            _identifier(technology_id, f"{location}.technologyIds[{technology_index}]")
+            if technology_id not in technology_ids:
+                raise DatasetValidationError(
+                    f"{location}.technologyIds[{technology_index}]: unknown technology"
+                )
+        if not isinstance(event["relatedEntities"], list):
+            raise DatasetValidationError(f"{location}.relatedEntities: expected an array")
+        for entity_index, entity in enumerate(event["relatedEntities"]):
+            entity_location = f"{location}.relatedEntities[{entity_index}]"
+            if not isinstance(entity, dict):
+                raise DatasetValidationError(f"{entity_location}: expected an object")
+            _require_keys(entity, {"name", "url"}, entity_location)
+            _text(entity["name"], f"{entity_location}.name")
+            _url(entity["url"], f"{entity_location}.url")
+        _validate_sources(event["sourceIds"], source_ids, f"{location}.sourceIds")

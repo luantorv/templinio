@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DatasetFreshness } from "@/components/dataset-freshness";
+import { ExplorationLink } from "@/components/exploration-link";
 import { ExpandableEvents } from "@/components/expandable-events";
 import { ExpandableReleaseCycles } from "@/components/expandable-release-cycles";
 import { LifecycleTimeline } from "@/components/lifecycle-timeline";
@@ -10,6 +11,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
 import { catalog, dataset, getTechnologyRecord } from "@/lib/catalog";
+import {
+  getTechnologyHistoricalEvents,
+  getTechnologyRelationships,
+} from "@/lib/constellation";
 import { categoryLabels } from "@/lib/lifecycle";
 
 type TechnologyPageProps = {
@@ -43,6 +48,8 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
   }
 
   const { technology, releaseCycles, events, sources } = record;
+  const relationships = getTechnologyRelationships(technology.id);
+  const historicalEvents = getTechnologyHistoricalEvents(technology.id);
 
   return (
     <div id="top">
@@ -52,7 +59,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
       <main id="main-content">
         <header className="technology-hero">
           <nav aria-label="Breadcrumb">
-            <a href="/atlas">Atlas</a><span aria-hidden="true">/</span><span>{technology.name}</span>
+            <ExplorationLink href="/atlas">Atlas</ExplorationLink><span aria-hidden="true">/</span><span>{technology.name}</span>
           </nav>
           <div className="technology-hero__layout">
             <div>
@@ -61,6 +68,11 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
               <p className="technology-hero__lead">{technology.description}</p>
               <div className="hero__actions">
                 <a className="button button--primary" href="#release-cycles">Inspect release cycles</a>
+                {relationships.length > 0 ? (
+                  <ExplorationLink className="button" href={`/constellation?technology=${technology.id}#graph-title`}>
+                    Explore {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
+                  </ExplorationLink>
+                ) : null}
                 {technology.releasePolicyUrl ? (
                   <a className="button" href={technology.releasePolicyUrl} rel="noreferrer" target="_blank">
                     Release policy <span aria-hidden="true">↗</span>
@@ -79,6 +91,34 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
 
         <SupportPolicy technology={technology} />
 
+        {relationships.length > 0 ? (
+          <section className="section" aria-labelledby="relationships-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Constellation / Connected evidence</p>
+                <h2 id="relationships-title">Conceptual relationships</h2>
+              </div>
+              <p>These product-level edges are sourced claims, not version compatibility or transitive dependencies.</p>
+            </div>
+            <div className="relationship-list">
+              {relationships.map((relationship) => (
+                <article key={relationship.id}>
+                  <p className="technical-label">{relationship.kindLabel}</p>
+                  <h3>
+                    <ExplorationLink href={`/atlas/${relationship.fromTechnology.id}`}>{relationship.fromTechnology.name}</ExplorationLink>
+                    <span aria-hidden="true"> → </span>
+                    <ExplorationLink href={`/atlas/${relationship.toTechnology.id}`}>{relationship.toTechnology.name}</ExplorationLink>
+                  </h3>
+                  <p>{relationship.summary}</p>
+                  <p className="relationship-list__sources">
+                    Evidence: <a href={relationship.sources[0].url}>{relationship.sources[0].name}</a>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="section" aria-labelledby="timeline-title">
           <div className="section-heading">
             <div>
@@ -90,6 +130,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
           <LifecycleTimeline
             cycles={releaseCycles}
             events={events}
+            historicalEvents={historicalEvents}
             snapshotDate={dataset.generatedAt.slice(0, 10)}
             technologyName={technology.name}
           />

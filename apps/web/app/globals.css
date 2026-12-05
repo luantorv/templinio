@@ -170,7 +170,8 @@ a:hover {
   color: var(--text);
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -184,7 +185,9 @@ a:hover {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
   border-color: var(--signal);
   background: var(--surface-raised);
 }
@@ -192,6 +195,73 @@ a:hover {
 .theme-toggle__glyph {
   color: var(--accent);
   font-size: 1.1rem;
+}
+
+.navigation-menu {
+  position: relative;
+}
+
+.menu-toggle__glyph {
+  color: var(--signal);
+  font-size: 1rem;
+}
+
+.menu-toggle__chevron {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: transform var(--motion-fast);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+.navigation-menu__panel {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + var(--space-2)) 0 auto auto;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.navigation-menu__panel > p {
+  padding: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--text-muted);
+  font: 400 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navigation-menu__panel ul {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.navigation-menu__panel a {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navigation-menu__panel a:hover,
+.navigation-menu__panel a:focus-visible {
+  background: color-mix(in srgb, var(--signal) 8%, var(--surface-raised));
+}
+
+.navigation-menu__panel small {
+  color: var(--text-muted);
+  font: 400 0.7rem/1.4 var(--font-mono);
 }
 
 main {
@@ -827,6 +897,21 @@ tbody small {
   text-transform: uppercase;
 }
 
+.catalog-selection,
+.exploration-context {
+  margin-block: var(--space-4);
+  color: var(--text-muted);
+  font: 400 0.875rem/1.6 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.catalog-selection a,
+.exploration-context a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1137,6 +1222,18 @@ tbody small {
   --timeline-event-color: var(--success);
 }
 
+.timeline-event--type-context-fork {
+  --timeline-event-color: var(--copper);
+}
+
+.timeline-event--type-context-license-change {
+  --timeline-event-color: var(--danger);
+}
+
+.timeline-event--type-context-milestone {
+  --timeline-event-color: var(--success);
+}
+
 .timeline-controls__selection-actions,
 .timeline-pan-controls {
   display: flex;
@@ -1334,6 +1431,15 @@ tbody small {
   transform: translateY(-50%);
 }
 
+a.timeline-event {
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline-lane--context {
+  background: color-mix(in srgb, var(--orbit) 4%, transparent);
+}
+
 .timeline-event__hand {
   position: absolute;
   inset: calc(50% - 1px) 0 auto;
@@ -1429,7 +1535,7 @@ tbody small {
 .resource-grid,
 .limitations__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--border);
 }
 
@@ -1591,6 +1697,398 @@ tbody small {
   color: var(--signal);
 }
 
+.constellation-section {
+  padding-block-start: clamp(4rem, 8vw, 7rem);
+}
+
+.constellation-explorer {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.constellation-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 16rem)) 1fr;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.constellation-controls label {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.constellation-controls label > span {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.constellation-controls select {
+  min-height: 2.8rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 400 0.875rem/1.4 var(--font-ui);
+}
+
+.constellation-controls p {
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 0.72rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.constellation-controls__status {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+  padding-block-end: 0.1rem;
+}
+
+.constellation-controls__status button,
+.relationship-list__inspect {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 500 0.72rem/1.2 var(--font-ui);
+  cursor: pointer;
+}
+
+.constellation-controls__status button:hover,
+.constellation-controls__status button:focus-visible,
+.relationship-list__inspect:hover,
+.relationship-list__inspect:focus-visible {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.constellation-map {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--orbit) 10%, transparent), transparent 32%),
+    radial-gradient(circle at 25% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 38%),
+    var(--surface);
+}
+
+.constellation-map svg {
+  display: block;
+  width: 100%;
+  min-width: 48rem;
+  height: auto;
+}
+
+.constellation-edge {
+  stroke: var(--orbit);
+  stroke-width: 2;
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity var(--motion-fast), stroke-width var(--motion-fast);
+}
+
+.constellation-edge--framework-for {
+  stroke: var(--accent);
+  stroke-dasharray: 7 5;
+}
+
+#constellation-arrow path {
+  fill: context-stroke;
+}
+
+.constellation-edge-hit {
+  stroke: transparent;
+  stroke-width: 18;
+  cursor: pointer;
+}
+
+.constellation-edges a:hover .constellation-edge,
+.constellation-edges a:focus .constellation-edge,
+.constellation-edge--selected {
+  stroke-width: 4;
+  opacity: 1;
+}
+
+.constellation-node rect {
+  fill: var(--surface-raised);
+  stroke: var(--outline);
+  stroke-width: 1;
+  transition: fill var(--motion-fast), stroke var(--motion-fast), opacity var(--motion-fast);
+}
+
+.constellation-node text {
+  fill: var(--text);
+  font: 500 0.75rem/1 var(--font-ui);
+  pointer-events: none;
+}
+
+.constellation-node:hover rect,
+.constellation-node:focus rect {
+  fill: color-mix(in srgb, var(--signal) 12%, var(--surface-raised));
+  stroke: var(--signal);
+}
+
+.constellation-node--muted rect,
+.constellation-node--muted text {
+  opacity: 0.28;
+}
+
+.constellation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  color: var(--text-muted);
+  font: 400 0.72rem/1.5 var(--font-mono);
+}
+
+.constellation-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.constellation-key {
+  display: inline-block;
+  width: 2rem;
+  height: 2px;
+  background: var(--orbit);
+}
+
+.constellation-key--framework {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px);
+}
+
+.relationship-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.relationship-list article {
+  min-height: 15rem;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.relationship-list .technical-label {
+  margin-block-end: var(--space-6);
+}
+
+.relationship-list h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.relationship-list h3 a {
+  text-decoration: none;
+}
+
+.relationship-list article > p:not(.technical-label) {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.relationship-list__sources {
+  margin-block-start: var(--space-5);
+  font: 400 0.72rem/1.6 var(--font-mono);
+}
+
+.relationship-list__sources a {
+  color: var(--signal);
+}
+
+.relationship-list__inspect {
+  margin-block-start: var(--space-4);
+}
+
+.relationship-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--signal);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--signal) 5%, var(--surface));
+  scroll-margin-block-start: var(--space-4);
+}
+
+.relationship-detail:focus {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.relationship-detail h3 {
+  margin-block: var(--space-3);
+  font: 500 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-display);
+}
+
+.relationship-detail p,
+.relationship-detail dl {
+  margin: 0;
+}
+
+.relationship-detail dl {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.relationship-detail dt {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.relationship-detail dd {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+}
+
+.constellation-source-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.constellation-source-list li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.constellation-source-list span {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+}
+
+.relationship-detail__records {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font: 400 0.75rem/1.5 var(--font-mono);
+}
+
+.constellation-empty {
+  padding: clamp(2rem, 8vw, 5rem);
+  border: 1px dashed var(--outline);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.constellation-empty h3 {
+  margin: 0;
+  font: 500 1.5rem/1.2 var(--font-display);
+}
+
+.constellation-empty p {
+  margin-block-end: 0;
+  color: var(--text-muted);
+}
+
+.constellation-history {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-7);
+}
+
+.constellation-history__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.65fr);
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.constellation-history__heading h3 {
+  margin-block: var(--space-3) 0;
+  font: 500 clamp(1.8rem, 4vw, 3rem)/1.05 var(--font-display);
+}
+
+.constellation-history__heading > p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.history-list article,
+.history-detail {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.history-list article.history-list__selected {
+  border-color: var(--signal);
+}
+
+.history-list h4,
+.history-detail h4 {
+  margin-block: var(--space-4) var(--space-3);
+  font: 500 1.25rem/1.2 var(--font-display);
+}
+
+.history-list article > p:not(.technical-label),
+.history-detail > p:not(.technical-label) {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.history-list button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--signal);
+  font: 500 0.75rem/1.4 var(--font-ui);
+  cursor: pointer;
+}
+
+.history-list button:hover,
+.history-list button:focus-visible {
+  text-decoration: underline;
+}
+
+.history-detail {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 5%, var(--surface));
+}
+
+.history-detail dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-5) 0;
+}
+
+.history-detail dt {
+  color: var(--text-muted);
+  font: 400 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.history-detail dd {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+}
+
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -1655,6 +2153,10 @@ tbody small {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .relationship-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .timeline-controls {
     grid-template-columns: 1fr 1fr;
   }
@@ -1698,13 +2200,22 @@ tbody small {
     padding-block: var(--space-3);
   }
 
-  .site-nav > a:not(:first-of-type) {
+  .theme-toggle__label,
+  .menu-toggle__label,
+  .menu-toggle__chevron,
+  .brand__version {
     display: none;
   }
 
-  .theme-toggle__label,
-  .brand__version {
-    display: none;
+  .site-nav {
+    gap: var(--space-2);
+  }
+
+  .menu-toggle,
+  .theme-toggle {
+    justify-content: center;
+    width: 44px;
+    padding-inline: 0;
   }
 
   .hero {
@@ -1728,6 +2239,35 @@ tbody small {
   .section-heading {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+
+  .constellation-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .constellation-controls p {
+    margin-block-end: 0;
+  }
+
+  .constellation-controls__status {
+    justify-items: start;
+  }
+
+  .relationship-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .constellation-history__heading,
+  .history-detail dl {
+    grid-template-columns: 1fr;
+  }
+
+  .relationship-list {
+    grid-template-columns: 1fr;
+  }
+
+  .history-list {
+    grid-template-columns: 1fr;
   }
 
   .technology-hero__layout {

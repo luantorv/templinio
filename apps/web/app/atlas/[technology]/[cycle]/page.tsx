@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DatasetFreshness } from "@/components/dataset-freshness";
 import { DisplayDate } from "@/components/display-date";
 import { ExpandableEvents } from "@/components/expandable-events";
+import { ExplorationLink } from "@/components/exploration-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
@@ -69,8 +70,8 @@ export default async function ReleaseCyclePage({ params }: ReleaseCyclePageProps
       <main id="main-content">
         <header className="technology-hero cycle-hero">
           <nav aria-label="Breadcrumb">
-            <a href="/atlas">Atlas</a><span aria-hidden="true">/</span>
-            <a href={`/atlas/${technology.id}`}>{technology.name}</a><span aria-hidden="true">/</span>
+            <ExplorationLink href="/atlas">Atlas</ExplorationLink><span aria-hidden="true">/</span>
+            <ExplorationLink href={`/atlas/${technology.id}`}>{technology.name}</ExplorationLink><span aria-hidden="true">/</span>
             <span>{cycle.name}</span>
           </nav>
           <div className="technology-hero__layout">
@@ -82,7 +83,7 @@ export default async function ReleaseCyclePage({ params }: ReleaseCyclePageProps
               </p>
               <div className="hero__actions">
                 <a className="button button--primary" href="#cycle-events">Inspect milestones</a>
-                <a className="button" href={`/atlas/${technology.id}`}>All {technology.name} cycles</a>
+                <ExplorationLink className="button" href={`/atlas/${technology.id}`}>All {technology.name} cycles</ExplorationLink>
               </div>
             </div>
             <dl className="technology-summary">

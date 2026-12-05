@@ -9,6 +9,7 @@ const identifier = z
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected an ISO 8601 date");
 const isoDateTime = z.string().datetime({ offset: true });
+const dateStatusSchema = z.enum(["occurred", "scheduled", "estimated", "unknown"]);
 
 export const sourceSchema = z.object({
   id: identifier,
@@ -65,9 +66,181 @@ export const eventSchema = z.object({
   ]),
   title: z.string().min(1),
   date: isoDate.nullable(),
-  dateStatus: z.enum(["occurred", "scheduled", "estimated", "unknown"]),
+  dateStatus: dateStatusSchema,
   sourceIds: z.array(identifier).min(1),
 });
+
+export const relationshipKindSchema = z.enum(["framework-for", "official-client-for"]);
+export const relationshipDirectionSchema = z.enum(["directed", "symmetric"]);
+
+const relationshipStartSchema = z.object({
+  date: isoDate.nullable(),
+  status: z.enum(["occurred", "estimated", "unknown"]),
+});
+
+const relationshipEndSchema = z.object({
+  date: isoDate.nullable(),
+  status: z.enum(["occurred", "estimated", "ongoing", "unknown"]),
+});
+
+export const relationshipValiditySchema = z
+  .object({
+    start: relationshipStartSchema,
+    end: relationshipEndSchema,
+  })
+  .superRefine((validity, context) => {
+    const checkBoundary = (
+      boundary: typeof validity.start | typeof validity.end,
+      path: "start" | "end",
+    ) => {
+      const requiresDate = boundary.status === "occurred" || boundary.status === "estimated";
+      if (requiresDate === (boundary.date === null)) {
+        context.addIssue({
+          code: "custom",
+          message: `${path} date and status disagree`,
+          path: [path],
+        });
+      }
+    };
+
+    checkBoundary(validity.start, "start");
+    checkBoundary(validity.end, "end");
+    if (validity.start.date && validity.end.date && validity.start.date > validity.end.date) {
+      context.addIssue({
+        code: "custom",
+        message: "Relationship validity cannot end before it starts",
+        path: ["end", "date"],
+      });
+    }
+  });
+
+export const relationshipSchema = z.object({
+  id: identifier,
+  fromTechnologyId: identifier,
+  toTechnologyId: identifier,
+  kind: relationshipKindSchema,
+  direction: relationshipDirectionSchema,
+  summary: z.string().min(1),
+  validity: relationshipValiditySchema,
+  sourceIds: z.array(identifier).min(1),
+});
+
+export const historicalEventTypeSchema = z.enum(["fork", "license-change", "milestone"]);
+
+export const relatedEntitySchema = z.object({
+  name: z.string().min(1),
+  url: z.string().url(),
+});
+
+export const historicalEventSchema = z.object({
+  id: identifier,
+  technologyIds: z.array(identifier).min(1),
+  type: historicalEventTypeSchema,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  date: isoDate.nullable(),
+  dateStatus: z.enum(["occurred", "estimated", "unknown"]),
+  relatedEntities: z.array(relatedEntitySchema),
+  sourceIds: z.array(identifier).min(1),
+});
+
+export const constellationDatasetSchema = z
+  .object({
+    schemaVersion: z.literal("0.2.0"),
+    generatedAt: isoDateTime,
+    sources: z.array(sourceSchema).min(1),
+    relationships: z.array(relationshipSchema).min(1),
+    historicalEvents: z.array(historicalEventSchema),
+  })
+  .superRefine((dataset, context) => {
+    const sourceIds = new Set(dataset.sources.map(({ id }) => id));
+    const relationshipIds = new Set<string>();
+    const historicalEventIds = new Set<string>();
+
+    const checkSources = (ids: string[], path: (string | number)[]) => {
+      ids.forEach((id, sourceIndex) => {
+        if (!sourceIds.has(id)) {
+          context.addIssue({
+            code: "custom",
+            message: `Unknown source id: ${id}`,
+            path: [...path, sourceIndex],
+          });
+        }
+      });
+    };
+
+    dataset.relationships.forEach((relationship, index) => {
+      if (relationshipIds.has(relationship.id)) {
+        context.addIssue({
+          code: "custom",
+          message: `Duplicate relationship id: ${relationship.id}`,
+          path: ["relationships", index, "id"],
+        });
+      }
+      relationshipIds.add(relationship.id);
+
+      if (relationship.fromTechnologyId === relationship.toTechnologyId) {
+        context.addIssue({
+          code: "custom",
+          message: "A relationship must connect two different technologies",
+          path: ["relationships", index],
+        });
+      }
+
+      checkSources(relationship.sourceIds, ["relationships", index, "sourceIds"]);
+    });
+
+    dataset.historicalEvents.forEach((event, index) => {
+      if (historicalEventIds.has(event.id)) {
+        context.addIssue({
+          code: "custom",
+          message: `Duplicate historical event id: ${event.id}`,
+          path: ["historicalEvents", index, "id"],
+        });
+      }
+      historicalEventIds.add(event.id);
+
+      if ((event.date === null) !== (event.dateStatus === "unknown")) {
+        context.addIssue({
+          code: "custom",
+          message: "Unknown historical event dates must be null and explicit",
+          path: ["historicalEvents", index],
+        });
+      }
+      checkSources(event.sourceIds, ["historicalEvents", index, "sourceIds"]);
+    });
+  });
+
+export function constellationDatasetSchemaFor(technologyIds: Iterable<string>) {
+  const knownTechnologyIds = new Set(technologyIds);
+
+  return constellationDatasetSchema.superRefine((dataset, context) => {
+    dataset.relationships.forEach((relationship, index) => {
+      (["fromTechnologyId", "toTechnologyId"] as const).forEach((field) => {
+        const id = relationship[field];
+        if (!knownTechnologyIds.has(id)) {
+          context.addIssue({
+            code: "custom",
+            message: `Unknown technology id: ${id}`,
+            path: ["relationships", index, field],
+          });
+        }
+      });
+    });
+
+    dataset.historicalEvents.forEach((event, index) => {
+      event.technologyIds.forEach((id, technologyIndex) => {
+        if (!knownTechnologyIds.has(id)) {
+          context.addIssue({
+            code: "custom",
+            message: `Unknown technology id: ${id}`,
+            path: ["historicalEvents", index, "technologyIds", technologyIndex],
+          });
+        }
+      });
+    });
+  });
+}
 
 export const templinioDatasetSchema = z
   .object({
@@ -134,3 +307,10 @@ export type Technology = z.infer<typeof technologySchema>;
 export type ReleaseCycle = z.infer<typeof releaseCycleSchema>;
 export type Event = z.infer<typeof eventSchema>;
 export type TemplinioDataset = z.infer<typeof templinioDatasetSchema>;
+export type RelationshipKind = z.infer<typeof relationshipKindSchema>;
+export type RelationshipDirection = z.infer<typeof relationshipDirectionSchema>;
+export type RelationshipValidity = z.infer<typeof relationshipValiditySchema>;
+export type Relationship = z.infer<typeof relationshipSchema>;
+export type HistoricalEventType = z.infer<typeof historicalEventTypeSchema>;
+export type HistoricalEvent = z.infer<typeof historicalEventSchema>;
+export type ConstellationDataset = z.infer<typeof constellationDatasetSchema>;

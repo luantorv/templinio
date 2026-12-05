@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:templinio:schema:constellation:0.2.0",
+  "title": "Templinio conceptual relationship dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "sources", "relationships", "historicalEvents"],
+  "properties": {
+    "schemaVersion": { "const": "0.2.0" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/relationship" }
+    },
+    "historicalEvents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/historicalEvent" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+    },
+    "dateOrNull": {
+      "oneOf": [
+        { "type": "string", "format": "date" },
+        { "type": "null" }
+      ]
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url", "retrievedAt", "license", "licenseUrl"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "relationshipStart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "status"],
+      "properties": {
+        "date": { "$ref": "#/$defs/dateOrNull" },
+        "status": { "enum": ["occurred", "estimated", "unknown"] }
+      }
+    },
+    "relationshipEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "status"],
+      "properties": {
+        "date": { "$ref": "#/$defs/dateOrNull" },
+        "status": { "enum": ["occurred", "estimated", "ongoing", "unknown"] }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fromTechnologyId",
+        "toTechnologyId",
+        "kind",
+        "direction",
+        "summary",
+        "validity",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "fromTechnologyId": { "$ref": "#/$defs/identifier" },
+        "toTechnologyId": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["framework-for", "official-client-for"] },
+        "direction": { "enum": ["directed", "symmetric"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "validity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "$ref": "#/$defs/relationshipStart" },
+            "end": { "$ref": "#/$defs/relationshipEnd" }
+          }
+        },
+        "sourceIds": { "$ref": "#/$defs/sourceIds" }
+      }
+    },
+    "historicalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "technologyIds",
+        "type",
+        "title",
+        "summary",
+        "date",
+        "dateStatus",
+        "relatedEntities",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "technologyIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "type": { "enum": ["fork", "license-change", "milestone"] },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/dateOrNull" },
+        "dateStatus": { "enum": ["occurred", "estimated", "unknown"] },
+        "relatedEntities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        },
+        "sourceIds": { "$ref": "#/$defs/sourceIds" }
+      }
+    }
+  }
+}

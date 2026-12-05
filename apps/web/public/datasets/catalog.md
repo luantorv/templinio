@@ -3,7 +3,7 @@
 A source-backed, machine-readable view of software release and support lifecycles.
 
 - Schema: `0.2.0`
-- Generated: `2026-11-28T00:08:17+00:00`
+- Generated: `2026-11-30T09:09:36+00:00`
 - Unknown values are preserved; missing support stages are not inferred.
 
 ## Node.js
@@ -578,7 +578,7 @@ Web application framework maintained by the Angular team.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 22 | 2026-06-03 | Unknown | 2027-06-30 | 2028-06-30 | Unknown | Yes | active |
 | 21 | 2025-11-19 | Unknown | 2026-06-03 | 2027-06-30 | Unknown | Yes | active |
-| 20 | 2025-05-28 | Unknown | 2025-11-19 | 2026-11-28 | Unknown | Yes | active |
+| 20 | 2025-05-28 | Unknown | 2025-11-19 | 2026-11-28 | Unknown | Yes | end-of-life |
 | 19 | 2024-11-19 | Unknown | 2025-05-28 | 2026-05-19 | Unknown | Yes | end-of-life |
 | 18 | 2024-05-22 | Unknown | 2024-11-19 | 2025-11-21 | Unknown | Yes | end-of-life |
 | 17 | 2023-11-08 | Unknown | 2024-05-08 | 2025-05-15 | Unknown | Yes | end-of-life |
@@ -593,21 +593,21 @@ Web application framework maintained by the Angular team.
 
 ## Sources
 
-- [endoflife.date — Node.js](https://endoflife.date/nodejs) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Python](https://endoflife.date/python) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — PHP](https://endoflife.date/php) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Ruby](https://endoflife.date/ruby) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Oracle JDK](https://endoflife.date/oracle-jdk) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Microsoft .NET](https://endoflife.date/dotnet) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Go](https://endoflife.date/go) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Rust](https://endoflife.date/rust) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — PostgreSQL](https://endoflife.date/postgresql) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — MySQL](https://endoflife.date/mysql) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — MongoDB Server](https://endoflife.date/mongodb) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Redis](https://endoflife.date/redis) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Kubernetes](https://endoflife.date/kubernetes) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Django](https://endoflife.date/django) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
-- [endoflife.date — Angular](https://endoflife.date/angular) — retrieved 2026-11-28T00:08:17+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Node.js](https://endoflife.date/nodejs) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Python](https://endoflife.date/python) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — PHP](https://endoflife.date/php) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Ruby](https://endoflife.date/ruby) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Oracle JDK](https://endoflife.date/oracle-jdk) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Microsoft .NET](https://endoflife.date/dotnet) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Go](https://endoflife.date/go) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Rust](https://endoflife.date/rust) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — PostgreSQL](https://endoflife.date/postgresql) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — MySQL](https://endoflife.date/mysql) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — MongoDB Server](https://endoflife.date/mongodb) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Redis](https://endoflife.date/redis) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Kubernetes](https://endoflife.date/kubernetes) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Django](https://endoflife.date/django) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Angular](https://endoflife.date/angular) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
 
 ## Limitations
 
