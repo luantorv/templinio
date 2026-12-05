@@ -3,19 +3,15 @@
 "use client";
 
 import type { Event as LifecycleEvent, HistoricalEvent, ReleaseCycle } from "@templinio/schema";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { dateStatusLabels, eventTypeLabels } from "@/lib/lifecycle";
+import { patchExplorationSearch } from "@/lib/exploration-url";
+import { defaultTimelineState, parseTimelineState, timelineStateParameters, type TimelineState } from "@/lib/timeline-state";
+import { useExplorationSearch, writeExplorationSearch } from "@/lib/use-exploration-search";
+import { ExplorationLink } from "./exploration-link";
 
 const LANE_HEIGHT_REM = 4;
 const AXIS_HEIGHT_REM = 3;
-
-function initialCycleIds(cycles: ReleaseCycle[]) {
-  const prioritized = [
-    ...cycles.filter(({ status }) => status === "active" || status === "scheduled"),
-    ...cycles.filter(({ status }) => status !== "active" && status !== "scheduled"),
-  ];
-  return new Set(prioritized.slice(0, 6).map(({ id }) => id));
-}
 
 function timestamp(value: string) {
   return Date.parse(`${value}T00:00:00Z`);
@@ -43,13 +39,20 @@ export function LifecycleTimeline({
     () => Array.from(new Set(events.map(({ type }) => type))),
     [events],
   );
-  const [selectedCycleIds, setSelectedCycleIds] = useState(() => initialCycleIds(cycles));
-  const [visibleEventTypes, setVisibleEventTypes] = useState(
-    () => new Set<LifecycleEvent["type"]>(availableEventTypes),
+  const search = useExplorationSearch();
+  const defaults = useMemo(() => defaultTimelineState(cycles, events, snapshotDate), [cycles, events, snapshotDate]);
+  const state = useMemo(
+    () => parseTimelineState(search, cycles, events, snapshotDate),
+    [search, cycles, events, snapshotDate],
   );
-  const [zoom, setZoom] = useState(1);
-  const [cursorDate, setCursorDate] = useState(snapshotDate);
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const selectedCycleIds = useMemo(() => new Set(state.cycleIds), [state.cycleIds]);
+  const visibleEventTypes = useMemo(() => new Set(state.eventTypes), [state.eventTypes]);
+  const { zoom, cursorDate, selectedEventId } = state;
+  const commitState = (patch: Partial<TimelineState>, replace = false) => {
+    const candidate = patchExplorationSearch(search, timelineStateParameters({ ...state, ...patch }, defaults));
+    const next = parseTimelineState(candidate, cycles, events, snapshotDate);
+    writeExplorationSearch(patchExplorationSearch(search, timelineStateParameters(next, defaults)), replace);
+  };
 
   const selectedCycles = cycles.filter(({ id }) => selectedCycleIds.has(id));
   const visibleEvents = events.filter(
@@ -66,6 +69,7 @@ export function LifecycleTimeline({
     ...datedVisibleEvents.map((event) => timestamp(event.date!)),
     ...datedHistoricalEvents.map((event) => timestamp(event.date!)),
     timestamp(snapshotDate),
+    timestamp(cursorDate),
   ];
   const firstYear = new Date(Math.min(...dateValues)).getUTCFullYear();
   const lastYear = new Date(Math.max(...dateValues)).getUTCFullYear();
@@ -84,47 +88,28 @@ export function LifecycleTimeline({
       return;
     }
 
-    const snapshotPosition = eventPosition(snapshotDate, rangeStart, rangeEnd) / 100;
-    const focusPoint = Math.min(Math.max(snapshotPosition * viewport.scrollWidth, 0), viewport.scrollWidth);
+    const cursorPosition = eventPosition(cursorDate, rangeStart, rangeEnd) / 100;
+    const focusPoint = Math.min(Math.max(cursorPosition * viewport.scrollWidth, 0), viewport.scrollWidth);
     const maximumScroll = Math.max(viewport.scrollWidth - viewport.clientWidth, 0);
     viewport.scrollTo({
       left: Math.min(Math.max(focusPoint - viewport.clientWidth / 2, 0), maximumScroll),
       behavior: "auto",
     });
-  }, [canvasWidth, rangeEnd, rangeStart, selectedCycleIds, snapshotDate, visibleEventTypes]);
+  }, [canvasWidth, rangeEnd, rangeStart, selectedCycleIds, cursorDate, visibleEventTypes]);
 
   const toggleCycle = (cycleId: string) => {
-    setSelectedCycleIds((current) => {
-      const next = new Set(current);
-      if (next.has(cycleId)) {
-        next.delete(cycleId);
-      } else {
-        next.add(cycleId);
-      }
-      return next;
-    });
+    commitState({ cycleIds: selectedCycleIds.has(cycleId)
+      ? state.cycleIds.filter((id) => id !== cycleId) : [...state.cycleIds, cycleId] });
   };
 
   const toggleEventType = (eventType: LifecycleEvent["type"]) => {
-    setVisibleEventTypes((current) => {
-      const next = new Set(current);
-      if (next.has(eventType)) {
-        next.delete(eventType);
-      } else {
-        next.add(eventType);
-      }
-      return next;
-    });
+    commitState({ eventTypes: visibleEventTypes.has(eventType)
+      ? state.eventTypes.filter((type) => type !== eventType) : [...state.eventTypes, eventType] });
   };
 
   const selectCurrentCycles = () => {
-    setSelectedCycleIds(
-      new Set(
-        cycles
-          .filter(({ status }) => status === "active" || status === "scheduled")
-          .map(({ id }) => id),
-      ),
-    );
+    commitState({ cycleIds: cycles.filter(({ status }) => status === "active" || status === "scheduled")
+      .map(({ id }) => id) });
   };
 
   const pan = (direction: -1 | 1) => {
@@ -166,8 +151,8 @@ export function LifecycleTimeline({
           <legend>Release cycles</legend>
           <div className="timeline-controls__selection-actions">
             <button onClick={selectCurrentCycles} type="button">Current</button>
-            <button onClick={() => setSelectedCycleIds(new Set(cycles.map(({ id }) => id)))} type="button">All</button>
-            <button onClick={() => setSelectedCycleIds(new Set())} type="button">Clear</button>
+            <button onClick={() => commitState({ cycleIds: cycles.map(({ id }) => id) })} type="button">All</button>
+            <button onClick={() => commitState({ cycleIds: [] })} type="button">Clear</button>
           </div>
           <details>
             <summary>{selectedCycleIds.size} of {cycles.length} selected</summary>
@@ -194,7 +179,7 @@ export function LifecycleTimeline({
               aria-label="Timeline zoom"
               max="3"
               min="1"
-              onChange={(event) => setZoom(Number(event.target.value))}
+              onChange={(event) => commitState({ zoom: Number(event.target.value) }, true)}
               step="0.5"
               type="range"
               value={zoom}
@@ -207,7 +192,7 @@ export function LifecycleTimeline({
               min={`${firstYear}-01-01`}
               onChange={(event) => {
                 if (event.target.value) {
-                  setCursorDate(event.target.value);
+                  commitState({ cursorDate: event.target.value }, true);
                 }
               }}
               type="date"
@@ -271,7 +256,7 @@ export function LifecycleTimeline({
                       : 100;
 
                     return (
-                      <a
+                      <ExplorationLink
                         aria-label={`${event.title}: ${event.date}, open sourced historical context`}
                         className={`timeline-event timeline-event--context timeline-event--type-context-${event.type}`}
                         href={`/constellation?event=${encodeURIComponent(event.id)}#history-title`}
@@ -284,7 +269,7 @@ export function LifecycleTimeline({
                       >
                         <span className="timeline-event__hand" aria-hidden="true" />
                         <span className="timeline-event__tick" aria-hidden="true" />
-                      </a>
+                      </ExplorationLink>
                     );
                   })}
                 </div>
@@ -310,8 +295,7 @@ export function LifecycleTimeline({
                           className={`timeline-event timeline-event--type-${event.type} timeline-event--${event.dateStatus}${selectedEventId === event.id ? " timeline-event--selected" : ""}`}
                           key={event.id}
                           onClick={() => {
-                            setCursorDate(event.date!);
-                            setSelectedEventId(event.id);
+                            commitState({ cursorDate: event.date!, selectedEventId: event.id });
                           }}
                           style={{
                             left: `${start}%`,
