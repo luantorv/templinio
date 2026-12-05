@@ -9,10 +9,14 @@ License for original Templinio work: AGPL-3.0-only
 ## Main routes
 
 - Atlas catalog: https://templinio.vercel.app/atlas
+- Constellation relationship explorer: https://templinio.vercel.app/constellation
 - Data resources and limitations: https://templinio.vercel.app/resources
 - Complete JSON dataset: https://templinio.vercel.app/datasets/catalog.json
 - Complete Markdown dataset: https://templinio.vercel.app/datasets/catalog.md
 - JSON Schema: https://templinio.vercel.app/schemas/templinio.schema.json
+- Constellation JSON: https://templinio.vercel.app/relationships/constellation.json
+- Constellation Markdown: https://templinio.vercel.app/relationships/constellation.md
+- Constellation JSON Schema: https://templinio.vercel.app/schemas/constellation.schema.json
 
 ## Per-technology data
 
@@ -27,6 +31,8 @@ cycle pages use `/atlas/{technology-id}/{cycle-id}`.
 - `unknown` means the stage or date cannot be established from the published source.
 - Do not infer support from a missing date or from another lifecycle stage.
 - Source URLs, retrieval timestamps, and source licenses are included in every dataset.
+- A Constellation edge records only its stated, sourced relationship. Edges do not compose and
+  their absence is not evidence of incompatibility.
 
 ## Limitations
 

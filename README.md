@@ -6,9 +6,9 @@ Templinio is an open software lifecycle atlas. It is being built to make release
 windows, end-of-life dates, relationships, and security evidence easier to explore without
 hiding uncertainty or provenance.
 
-The current published milestone is **Atlas (v0.1)**. The site provides a searchable catalog of 15
-technologies, release-cycle pages, support policies, an interactive timeline, and portable JSON
-and Markdown records linked to their sources.
+The current milestone is **Constellation (v0.2)**. Alongside the 15-technology Atlas, the site
+provides a sourced conceptual relationship graph, shareable bounded traversal, and historical
+context for forks, license changes, and project milestones.
 
 ## What exists today
 
@@ -21,6 +21,8 @@ and Markdown records linked to their sources.
 - A weekly refresh workflow that verifies a complete candidate snapshot and opens a pull request
   against `staging` instead of writing directly to a deployment branch.
 - Fixtures for occurred, scheduled, and unknown dates.
+- A separately versioned Constellation contract with direction, temporal validity, historical
+  events, and deterministic JSON/Markdown publication.
 - One command for linting, type checks, tests, data validation, and the production build.
 
 ## Local development
@@ -42,6 +44,7 @@ Useful commands:
 ```sh
 npm run etl:fixture  # rebuild the stable domain fixture from its recorded API response
 npm run etl:catalog  # fetch and publish the configured 15-product Atlas catalog
+npm run constellation:publish  # validate and publish curated relations and historical events
 npm run validate:data
 npm run build        # static output: apps/web/out
 ```
@@ -58,6 +61,7 @@ apps/web/                 Static web application and public snapshots
 packages/schema/          Runtime schema, inferred TypeScript types, and tests
 pipelines/templinio_etl/  Extraction, normalization, validation, atomic publication
 data/catalog.json         Curated Atlas product list and original descriptions
+data/constellation.json   Curated relationship, history, and provenance records
 data/fixtures/            Stable source and domain fixtures
 data/schemas/             Canonical JSON Schema (also deployed under /schemas)
 docs/                     Architecture, sources, operations, and public roadmap

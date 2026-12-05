@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "0.2.0",
+  "generatedAt": "2026-11-30T21:00:00-03:00",
+  "sources": [
+    {
+      "id": "django-installation-docs",
+      "name": "Django documentation — How to install Django",
+      "url": "https://docs.djangoproject.com/en/6.0/topics/install/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "https://github.com/django/django/blob/main/LICENSE"
+    },
+    {
+      "id": "kubernetes-client-libraries",
+      "name": "Kubernetes documentation — Client libraries",
+      "url": "https://kubernetes.io/docs/reference/using-api/client-libraries/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "mongodb-official-drivers",
+      "name": "MongoDB documentation — Official drivers",
+      "url": "https://www.mongodb.com/docs/drivers/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "MongoDB website terms",
+      "licenseUrl": "https://www.mongodb.com/legal/terms-of-use"
+    },
+    {
+      "id": "mysql-connectors",
+      "name": "MySQL documentation — Connectors and APIs",
+      "url": "https://dev.mysql.com/doc/index-connectors.html",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "Oracle terms of use",
+      "licenseUrl": "https://www.oracle.com/legal/terms.html"
+    },
+    {
+      "id": "kubernetes-ten-year-history",
+      "name": "Kubernetes blog — 10 Years of Kubernetes",
+      "url": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "linux-foundation-valkey-launch",
+      "name": "Linux Foundation — Launches Open Source Valkey Community",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "Linux Foundation website terms",
+      "licenseUrl": "https://www.linuxfoundation.org/legal/terms"
+    },
+    {
+      "id": "mongodb-sspl-faq",
+      "name": "MongoDB — Server Side Public License FAQ",
+      "url": "https://www.mongodb.com/legal/licensing/server-side-public-license/faq",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "MongoDB website terms",
+      "licenseUrl": "https://www.mongodb.com/legal/terms-of-use"
+    },
+    {
+      "id": "redis-dual-license-announcement",
+      "name": "Redis — Adopts Dual Source-Available Licensing",
+      "url": "https://redis.io/blog/redis-adopts-dual-source-available-licensing/",
+      "retrievedAt": "2026-11-30T21:00:00-03:00",
+      "license": "Redis website terms",
+      "licenseUrl": "https://redis.io/legal/website-terms-of-use/"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "django-framework-for-python",
+      "fromTechnologyId": "django",
+      "toTechnologyId": "python",
+      "kind": "framework-for",
+      "direction": "directed",
+      "summary": "Django is a web framework for Python.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "django-installation-docs"
+      ]
+    },
+    {
+      "id": "dotnet-official-client-for-kubernetes",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "Kubernetes officially maintains a .NET client library for its API.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "kubernetes-client-libraries"
+      ]
+    },
+    {
+      "id": "go-official-client-for-kubernetes",
+      "fromTechnologyId": "go",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "Kubernetes officially maintains a Go client library for its API.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "kubernetes-client-libraries"
+      ]
+    },
+    {
+      "id": "nodejs-official-client-for-kubernetes",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "Kubernetes officially maintains a JavaScript client library usable from Node.js.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "kubernetes-client-libraries"
+      ]
+    },
+    {
+      "id": "python-official-client-for-kubernetes",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "kubernetes",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "Kubernetes officially maintains a Python client library for its API.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "kubernetes-client-libraries"
+      ]
+    },
+    {
+      "id": "go-official-client-for-mongodb",
+      "fromTechnologyId": "go",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a Go driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "dotnet-official-client-for-mongodb",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a C# and .NET driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "nodejs-official-client-for-mongodb",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a Node.js driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "php-official-client-for-mongodb",
+      "fromTechnologyId": "php",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a PHP driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "python-official-client-for-mongodb",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a Python driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "ruby-official-client-for-mongodb",
+      "fromTechnologyId": "ruby",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a Ruby driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "rust-official-client-for-mongodb",
+      "fromTechnologyId": "rust",
+      "toTechnologyId": "mongodb",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MongoDB officially supports a Rust driver.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mongodb-official-drivers"
+      ]
+    },
+    {
+      "id": "dotnet-official-client-for-mysql",
+      "fromTechnologyId": "dotnet",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MySQL publishes Connector/NET for .NET applications.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mysql-connectors"
+      ]
+    },
+    {
+      "id": "nodejs-official-client-for-mysql",
+      "fromTechnologyId": "nodejs",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MySQL publishes Connector/Node.js for Node.js applications.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mysql-connectors"
+      ]
+    },
+    {
+      "id": "python-official-client-for-mysql",
+      "fromTechnologyId": "python",
+      "toTechnologyId": "mysql",
+      "kind": "official-client-for",
+      "direction": "directed",
+      "summary": "MySQL publishes Connector/Python for Python applications.",
+      "validity": {
+        "start": {
+          "date": null,
+          "status": "unknown"
+        },
+        "end": {
+          "date": null,
+          "status": "ongoing"
+        }
+      },
+      "sourceIds": [
+        "mysql-connectors"
+      ]
+    }
+  ],
+  "historicalEvents": [
+    {
+      "id": "kubernetes-1.0-release",
+      "technologyIds": [
+        "kubernetes"
+      ],
+      "type": "milestone",
+      "title": "Kubernetes 1.0 was released",
+      "summary": "Kubernetes reached version 1.0 and was donated to the newly formed Cloud Native Computing Foundation.",
+      "date": "2015-07-21",
+      "dateStatus": "occurred",
+      "relatedEntities": [
+        {
+          "name": "Cloud Native Computing Foundation",
+          "url": "https://www.cncf.io/"
+        }
+      ],
+      "sourceIds": [
+        "kubernetes-ten-year-history"
+      ]
+    },
+    {
+      "id": "mongodb-adopts-sspl",
+      "technologyIds": [
+        "mongodb"
+      ],
+      "type": "license-change",
+      "title": "MongoDB Community Server adopted the SSPL",
+      "summary": "MongoDB applied the Server Side Public License to Community Server releases published on or after this date.",
+      "date": "2018-10-16",
+      "dateStatus": "occurred",
+      "relatedEntities": [],
+      "sourceIds": [
+        "mongodb-sspl-faq"
+      ]
+    },
+    {
+      "id": "redis-adopts-source-available-licenses",
+      "technologyIds": [
+        "redis"
+      ],
+      "type": "license-change",
+      "title": "Redis announced dual source-available licensing",
+      "summary": "Redis announced that releases beginning with 7.4 would use RSALv2 or SSPLv1 instead of BSD-3-Clause.",
+      "date": "2024-03-20",
+      "dateStatus": "occurred",
+      "relatedEntities": [],
+      "sourceIds": [
+        "redis-dual-license-announcement"
+      ]
+    },
+    {
+      "id": "valkey-fork-announced",
+      "technologyIds": [
+        "redis"
+      ],
+      "type": "fork",
+      "title": "The Linux Foundation announced Valkey",
+      "summary": "Valkey was announced as a BSD-3-Clause continuation of Redis 7.2.4 following the Redis license change.",
+      "date": "2024-03-28",
+      "dateStatus": "occurred",
+      "relatedEntities": [
+        {
+          "name": "Valkey",
+          "url": "https://valkey.io/"
+        }
+      ],
+      "sourceIds": [
+        "linux-foundation-valkey-launch"
+      ]
+    }
+  ]
+}

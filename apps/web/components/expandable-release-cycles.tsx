@@ -3,12 +3,12 @@
 "use client";
 
 import type { ReleaseCycle, Technology } from "@templinio/schema";
-import Link from "next/link";
 import { useState } from "react";
 import { DisplayDate } from "./display-date";
 import { ListControls } from "./list-controls";
 import { cycleStatusLabels, supportStatusLabels } from "@/lib/lifecycle";
 import { getReleaseCycleSlug } from "@/lib/release-cycle";
+import { ExplorationLink } from "./exploration-link";
 
 const INITIAL_COUNT = 10;
 const LOAD_STEP = 10;
@@ -47,7 +47,7 @@ export function ExpandableReleaseCycles({
             {visibleCycles.map((cycle) => (
               <tr key={cycle.id}>
                 <th scope="row">
-                  <Link href={`/atlas/${technologyId}/${getReleaseCycleSlug(cycle)}`}>{cycle.name}</Link>
+                  <ExplorationLink href={`/atlas/${technologyId}/${getReleaseCycleSlug(cycle)}`}>{cycle.name}</ExplorationLink>
                   {cycle.isLts ? <small>LTS</small> : null}
                 </th>
                 <td><DisplayDate value={cycle.releaseDate} /></td>

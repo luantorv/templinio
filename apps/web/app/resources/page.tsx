@@ -58,6 +58,12 @@ export default function ResourcesPage() {
               <p>Canonical routes, formats, temporal semantics, and source guidance in one small file.</p>
               <div><a href="/llms.txt">Plain text</a><a href="https://github.com/luantorv/templinio/tree/main/docs">Documentation</a></div>
             </article>
+            <article>
+              <span>Constellation</span>
+              <h3>Conceptual relationships</h3>
+              <p>Source-backed graph edges with explicit meanings and Atlas technology references.</p>
+              <div><a href="/relationships/constellation.json">JSON</a><a href="/relationships/constellation.md">Markdown</a><a href="/schemas/constellation.schema.json">Schema</a></div>
+            </article>
           </div>
         </section>
 

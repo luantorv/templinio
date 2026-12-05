@@ -2,12 +2,17 @@
 
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
+import { patchExplorationSearch } from "@/lib/exploration-url";
+import { useExplorationSearch, writeExplorationSearch } from "@/lib/use-exploration-search";
+import { ExplorationLink } from "./exploration-link";
 
 export function CatalogSearch({ entries }: { entries: CatalogEntry[] }) {
-  const [query, setQuery] = useState("");
+  const search = useExplorationSearch();
+  const parameters = new URLSearchParams(search);
+  const query = parameters.get("q") ?? "";
+  const selectedTechnology = entries.find(({ id }) => id === parameters.get("technology"));
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const filteredEntries = useMemo(
     () => entries.filter((entry) => {
@@ -27,11 +32,25 @@ export function CatalogSearch({ entries }: { entries: CatalogEntry[] }) {
         <input
           type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => writeExplorationSearch(
+            patchExplorationSearch(search, { q: event.target.value || null }),
+            true,
+          )}
           placeholder="Name, alias, or category"
           autoComplete="off"
         />
       </label>
+
+      {selectedTechnology ? (
+        <p className="catalog-selection">
+          Selected technology: <ExplorationLink href={`/atlas/${selectedTechnology.id}`}>
+            {selectedTechnology.name}
+          </ExplorationLink>{" · "}
+          <ExplorationLink href={`/constellation?technology=${selectedTechnology.id}#graph-title`}>
+            Explore relationships
+          </ExplorationLink>
+        </p>
+      ) : null}
 
       <p className="catalog-result-count" role="status" aria-live="polite">
         {filteredEntries.length} {filteredEntries.length === 1 ? "technology" : "technologies"}
@@ -45,15 +64,15 @@ export function CatalogSearch({ entries }: { entries: CatalogEntry[] }) {
                 <span className="technical-label">{entry.categoryLabel}</span>
                 <span>{entry.activeCycleCount} active</span>
               </div>
-              <h2><Link href={`/atlas/${entry.id}`}>{entry.name}</Link></h2>
+              <h2><ExplorationLink href={`/atlas/${entry.id}`}>{entry.name}</ExplorationLink></h2>
               <p>{entry.description}</p>
               <dl>
                 <div><dt>Cycles</dt><dd>{entry.cycleCount}</dd></div>
                 <div><dt>Aliases</dt><dd>{entry.aliases.join(", ") || "None"}</dd></div>
               </dl>
-              <Link className="catalog-card__link" href={`/atlas/${entry.id}`}>
+              <ExplorationLink className="catalog-card__link" href={`/atlas/${entry.id}`}>
                 Inspect lifecycle <span aria-hidden="true">→</span>
-              </Link>
+              </ExplorationLink>
             </article>
           ))}
         </div>
