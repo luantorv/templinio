@@ -71,3 +71,36 @@ their cross-dataset technology references before generating the graph. The inter
 accessible evidence list for every filtered edge, bounded one- or two-hop traversal, and
 shareable selections. Historical context remains separate from lifecycle support events. No
 graph traversal is interpreted as an additional claim or as a resolved package dependency.
+
+## Shareable exploration
+
+The catalog, technology timelines, release-cycle pages, and Constellation carry exploration state
+in query parameters. They remain static pages: the browser restores the view after hydration,
+without a server, account, or local-storage dependency. Internal exploration links preserve the
+catalog query and focused technology. Selecting a different technology clears the previous
+technology's timeline parameters and evidence selection. Technology routes take precedence over
+a conflicting `technology` parameter.
+
+| Parameter | View / meaning |
+| --- | --- |
+| `q` | Catalog search text |
+| `technology` | Shared Atlas technology identifier; omission means no graph focus |
+| `kind`, `depth` | Graph relationship kind and bounded traversal depth (1 or 2) |
+| `relationship`, `event` | Exclusive graph edge or historical-event selection |
+| `cycles` | Comma-separated timeline release-cycle identifiers |
+| `milestones` | Comma-separated lifecycle event types shown in the timeline |
+| `zoom`, `cursor` | Timeline scale (1–3 in 0.5 steps) and ISO calendar cursor date |
+| `milestone` | Selected lifecycle event, distinct from a Constellation historical `event` |
+
+For example, `/atlas?q=Node.js` restores a search, and
+`/atlas/nodejs?technology=nodejs&cycles=nodejs-26&milestones=release&zoom=2&cursor=2026-05-05&milestone=nodejs-26-release`
+restores a timeline view. Following its Constellation link and returning to the same technology
+retains that view. Graph filters preserve the timeline while the focused technology is unchanged.
+Known technologies with no curated edges retain their focus and show an empty relationship view.
+
+Absent parameters use the view defaults; `cycles=` and `milestones=` explicitly clear those
+selections. Unknown identifiers and invalid values are ignored or fall back to defaults. Cursor
+dates must be real calendar dates within the lifecycle dataset's year range. A selected lifecycle
+event is cleared when its cycle or type is filtered out. Browser Back/Forward restores discrete
+filter changes; text entry, zoom, and cursor edits replace the current history entry. URLs contain
+the visible search text, so users should review them before sharing.
