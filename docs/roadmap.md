@@ -15,7 +15,10 @@ not promised.
 | v0.7 | Interface | Versioned API, SDK, CLI, and explicit MCP tools |
 | v0.8+ | Expansion | Additional ecosystems and formats based on demonstrated demand |
 
-Constellation v0.2 is the current milestone. Atlas remains a valid standalone product even if
-later milestones are never built. Relationship graphs do not prove dependency or security impact,
-advisory matches do not prove exploitability, and plans will not claim guaranteed compatibility
-without real application tests.
+Constellation v0.2 adds sourced conceptual relationships, historical events, bounded graph
+exploration, and URL state shared with Atlas. See the [release notes](../CHANGELOG.md) for its
+coverage and limitations. The next planned milestone is Security v0.3.
+
+Atlas remains a valid standalone product even if later milestones are never built. Relationship
+graphs do not prove dependency or security impact, advisory matches do not prove exploitability,
+and plans will not claim guaranteed compatibility without real application tests.

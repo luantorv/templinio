@@ -6,9 +6,10 @@ Templinio is an open software lifecycle atlas. It is being built to make release
 windows, end-of-life dates, relationships, and security evidence easier to explore without
 hiding uncertainty or provenance.
 
-The current milestone is **Constellation (v0.2)**. Alongside the 15-technology Atlas, the site
-provides a sourced conceptual relationship graph, shareable bounded traversal, and historical
-context for forks, license changes, and project milestones.
+**Constellation (v0.2)** extends the 15-technology Atlas with 15 sourced conceptual relationships
+across 11 technologies, eight first-party sources, and four historical events. It provides bounded
+graph traversal and shares exploration state across the catalog, lifecycle timelines, release-cycle
+pages, and graph through URLs. See the [release notes](CHANGELOG.md) for scope and limitations.
 
 ## What exists today
 
