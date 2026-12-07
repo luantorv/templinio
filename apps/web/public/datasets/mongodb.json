@@ -1,12 +1,12 @@
 {
   "schemaVersion": "0.2.0",
-  "generatedAt": "2026-11-30T09:09:36+00:00",
+  "generatedAt": "2026-12-07T00:08:06+00:00",
   "sources": [
     {
       "id": "endoflife-date-mongodb",
       "name": "endoflife.date — MongoDB Server",
       "url": "https://endoflife.date/mongodb",
-      "retrievedAt": "2026-11-30T09:09:36+00:00",
+      "retrievedAt": "2026-12-07T00:08:06+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     }

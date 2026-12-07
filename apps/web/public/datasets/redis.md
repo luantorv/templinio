@@ -3,7 +3,7 @@
 A source-backed, machine-readable view of software release and support lifecycles.
 
 - Schema: `0.2.0`
-- Generated: `2026-11-30T09:09:36+00:00`
+- Generated: `2026-12-07T00:08:06+00:00`
 - Unknown values are preserved; missing support stages are not inferred.
 
 ## Redis
@@ -24,7 +24,7 @@ In-memory data store used for caching, messaging, and persistence.
 | 8.6 | 2026-02-11 | Unknown | 2026-05-25 | 2026-11-25 | Unknown | No | end-of-life |
 | 8.4 | 2025-11-18 | Unknown | 2026-02-11 | 2026-08-10 | Unknown | No | end-of-life |
 | 8.2 | 2025-08-04 | Unknown | 2025-11-18 | 2030-09-01 | Unknown | Yes | active |
-| 8.0 | 2025-05-02 | Unknown | 2025-08-04 | 2026-12-01 | Unknown | Yes | active |
+| 8.0 | 2025-05-02 | Unknown | 2025-08-04 | 2026-12-01 | Unknown | No | end-of-life |
 | 7.4 | 2024-07-29 | Unknown | 2025-05-02 | 2029-12-01 | Unknown | Yes | active |
 | 7.2 | 2023-08-15 | Unknown | 2024-07-29 | 2029-12-01 | Unknown | Yes | active |
 | 7.0 | 2022-04-27 | Unknown | 2023-08-15 | 2024-07-29 | Unknown | No | end-of-life |
@@ -34,7 +34,7 @@ In-memory data store used for caching, messaging, and persistence.
 
 ## Sources
 
-- [endoflife.date — Redis](https://endoflife.date/redis) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Redis](https://endoflife.date/redis) — retrieved 2026-12-07T00:08:06+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
 
 ## Limitations
 
