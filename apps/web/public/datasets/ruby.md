@@ -3,7 +3,7 @@
 A source-backed, machine-readable view of software release and support lifecycles.
 
 - Schema: `0.2.0`
-- Generated: `2026-11-30T09:09:36+00:00`
+- Generated: `2026-12-15T00:08:30+00:00`
 - Unknown values are preserved; missing support stages are not inferred.
 
 ## Ruby
@@ -21,7 +21,7 @@ Dynamic programming language designed for developer productivity.
 | 4.0 | 2025-12-25 | Unknown | Unknown | 2029-03-31 | Unknown | Yes | active |
 | 3.4 | 2024-12-24 | Unknown | Unknown | 2028-03-31 | Unknown | Yes | active |
 | 3.3 | 2023-12-25 | Unknown | Unknown | 2027-03-31 | Unknown | Yes | active |
-| 3.2 | 2022-12-25 | Unknown | Unknown | 2026-03-31 | Unknown | No | end-of-life |
+| 3.2 | 2022-12-25 | Unknown | Unknown | 2026-04-01 | Unknown | No | end-of-life |
 | 3.1 | 2021-12-25 | Unknown | Unknown | 2025-03-26 | Unknown | No | end-of-life |
 | 3.0 | 2020-12-25 | Unknown | Unknown | 2024-04-23 | Unknown | No | end-of-life |
 | 2.7 | 2019-12-25 | Unknown | Unknown | 2023-03-31 | Unknown | No | end-of-life |
@@ -37,7 +37,7 @@ Dynamic programming language designed for developer productivity.
 
 ## Sources
 
-- [endoflife.date — Ruby](https://endoflife.date/ruby) — retrieved 2026-11-30T09:09:36+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — Ruby](https://endoflife.date/ruby) — retrieved 2026-12-15T00:08:30+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
 
 ## Limitations
 
