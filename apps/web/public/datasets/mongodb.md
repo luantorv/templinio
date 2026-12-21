@@ -3,7 +3,7 @@
 A source-backed, machine-readable view of software release and support lifecycles.
 
 - Schema: `0.2.0`
-- Generated: `2026-12-15T00:08:30+00:00`
+- Generated: `2026-12-21T00:16:51+00:00`
 - Unknown values are preserved; missing support stages are not inferred.
 
 ## MongoDB Server
@@ -54,7 +54,7 @@ Document-oriented database for flexible application data.
 
 ## Sources
 
-- [endoflife.date — MongoDB Server](https://endoflife.date/mongodb) — retrieved 2026-12-15T00:08:30+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
+- [endoflife.date — MongoDB Server](https://endoflife.date/mongodb) — retrieved 2026-12-21T00:16:51+00:00; license [MIT](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE)
 
 ## Limitations
 
