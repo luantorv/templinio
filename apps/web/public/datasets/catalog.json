@@ -1,12 +1,12 @@
 {
   "schemaVersion": "0.2.0",
-  "generatedAt": "2026-12-15T00:08:30+00:00",
+  "generatedAt": "2026-12-21T00:16:51+00:00",
   "sources": [
     {
       "id": "endoflife-date-nodejs",
       "name": "endoflife.date — Node.js",
       "url": "https://endoflife.date/nodejs",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -14,7 +14,7 @@
       "id": "endoflife-date-python",
       "name": "endoflife.date — Python",
       "url": "https://endoflife.date/python",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -22,7 +22,7 @@
       "id": "endoflife-date-php",
       "name": "endoflife.date — PHP",
       "url": "https://endoflife.date/php",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -30,7 +30,7 @@
       "id": "endoflife-date-ruby",
       "name": "endoflife.date — Ruby",
       "url": "https://endoflife.date/ruby",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -38,7 +38,7 @@
       "id": "endoflife-date-oracle-jdk",
       "name": "endoflife.date — Oracle JDK",
       "url": "https://endoflife.date/oracle-jdk",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -46,7 +46,7 @@
       "id": "endoflife-date-dotnet",
       "name": "endoflife.date — Microsoft .NET",
       "url": "https://endoflife.date/dotnet",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -54,7 +54,7 @@
       "id": "endoflife-date-go",
       "name": "endoflife.date — Go",
       "url": "https://endoflife.date/go",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -62,7 +62,7 @@
       "id": "endoflife-date-rust",
       "name": "endoflife.date — Rust",
       "url": "https://endoflife.date/rust",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -70,7 +70,7 @@
       "id": "endoflife-date-postgresql",
       "name": "endoflife.date — PostgreSQL",
       "url": "https://endoflife.date/postgresql",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -78,7 +78,7 @@
       "id": "endoflife-date-mysql",
       "name": "endoflife.date — MySQL",
       "url": "https://endoflife.date/mysql",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -86,7 +86,7 @@
       "id": "endoflife-date-mongodb",
       "name": "endoflife.date — MongoDB Server",
       "url": "https://endoflife.date/mongodb",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -94,7 +94,7 @@
       "id": "endoflife-date-redis",
       "name": "endoflife.date — Redis",
       "url": "https://endoflife.date/redis",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -102,7 +102,7 @@
       "id": "endoflife-date-kubernetes",
       "name": "endoflife.date — Kubernetes",
       "url": "https://endoflife.date/kubernetes",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -110,7 +110,7 @@
       "id": "endoflife-date-django",
       "name": "endoflife.date — Django",
       "url": "https://endoflife.date/django",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     },
@@ -118,7 +118,7 @@
       "id": "endoflife-date-angular",
       "name": "endoflife.date — Angular",
       "url": "https://endoflife.date/angular",
-      "retrievedAt": "2026-12-15T00:08:30+00:00",
+      "retrievedAt": "2026-12-21T00:16:51+00:00",
       "license": "MIT",
       "licenseUrl": "https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE"
     }
@@ -6345,6 +6345,24 @@
       ]
     },
     {
+      "id": "kubernetes-1-38",
+      "technologyId": "kubernetes",
+      "name": "1.38",
+      "releaseDate": "2026-12-16",
+      "ltsStartDate": null,
+      "activeSupportEndDate": "2027-12-28",
+      "activeSupportStatus": "active",
+      "eolDate": "2028-02-28",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": true,
+      "status": "active",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
       "id": "kubernetes-1-37",
       "technologyId": "kubernetes",
       "name": "1.37",
@@ -6514,7 +6532,7 @@
       "ltsStartDate": null,
       "activeSupportEndDate": "2024-08-28",
       "activeSupportStatus": "ended",
-      "eolDate": "2024-10-28",
+      "eolDate": "2024-10-22",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -6532,7 +6550,7 @@
       "ltsStartDate": null,
       "activeSupportEndDate": "2024-04-28",
       "activeSupportStatus": "ended",
-      "eolDate": "2024-06-28",
+      "eolDate": "2024-07-16",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -6568,7 +6586,7 @@
       "ltsStartDate": null,
       "activeSupportEndDate": "2023-08-27",
       "activeSupportStatus": "ended",
-      "eolDate": "2023-10-27",
+      "eolDate": "2023-10-28",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -6622,7 +6640,7 @@
       "ltsStartDate": null,
       "activeSupportEndDate": "2022-08-28",
       "activeSupportStatus": "ended",
-      "eolDate": "2022-10-28",
+      "eolDate": "2022-12-08",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -6712,7 +6730,7 @@
       "ltsStartDate": null,
       "activeSupportEndDate": null,
       "activeSupportStatus": "ended",
-      "eolDate": "2020-12-25",
+      "eolDate": "2021-01-13",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -6730,7 +6748,259 @@
       "ltsStartDate": null,
       "activeSupportEndDate": null,
       "activeSupportStatus": "ended",
-      "eolDate": "2020-08-04",
+      "eolDate": "2020-09-02",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-15",
+      "technologyId": "kubernetes",
+      "name": "1.15",
+      "releaseDate": "2019-06-19",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2020-05-06",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-14",
+      "technologyId": "kubernetes",
+      "name": "1.14",
+      "releaseDate": "2019-03-25",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2019-12-11",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-13",
+      "technologyId": "kubernetes",
+      "name": "1.13",
+      "releaseDate": "2018-12-03",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2019-10-15",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-12",
+      "technologyId": "kubernetes",
+      "name": "1.12",
+      "releaseDate": "2018-09-27",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2019-07-08",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-11",
+      "technologyId": "kubernetes",
+      "name": "1.11",
+      "releaseDate": "2018-06-27",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2019-05-01",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-10",
+      "technologyId": "kubernetes",
+      "name": "1.10",
+      "releaseDate": "2018-03-26",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2019-02-13",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-9",
+      "technologyId": "kubernetes",
+      "name": "1.9",
+      "releaseDate": "2017-12-15",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2018-09-29",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-8",
+      "technologyId": "kubernetes",
+      "name": "1.8",
+      "releaseDate": "2017-09-29",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2018-07-12",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-7",
+      "technologyId": "kubernetes",
+      "name": "1.7",
+      "releaseDate": "2017-06-30",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2018-04-04",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-6",
+      "technologyId": "kubernetes",
+      "name": "1.6",
+      "releaseDate": "2017-03-28",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2017-11-23",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-5",
+      "technologyId": "kubernetes",
+      "name": "1.5",
+      "releaseDate": "2016-12-13",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2017-10-01",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-4",
+      "technologyId": "kubernetes",
+      "name": "1.4",
+      "releaseDate": "2016-09-26",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2017-04-21",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-3",
+      "technologyId": "kubernetes",
+      "name": "1.3",
+      "releaseDate": "2016-07-01",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2016-11-01",
+      "extendedSupportEndDate": null,
+      "extendedSupportStatus": "not-applicable",
+      "isLts": false,
+      "isMaintained": false,
+      "status": "end-of-life",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-2",
+      "technologyId": "kubernetes",
+      "name": "1.2",
+      "releaseDate": "2016-03-16",
+      "ltsStartDate": null,
+      "activeSupportEndDate": null,
+      "activeSupportStatus": "ended",
+      "eolDate": "2016-10-23",
       "extendedSupportEndDate": null,
       "extendedSupportStatus": "not-applicable",
       "isLts": false,
@@ -16961,6 +17231,42 @@
       ]
     },
     {
+      "id": "kubernetes-1-38-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-38",
+      "type": "release",
+      "title": "Kubernetes 1.38 released",
+      "date": "2026-12-16",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-38-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-38",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.38 active support ends",
+      "date": "2027-12-28",
+      "dateStatus": "scheduled",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-38-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-38",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.38 end of life",
+      "date": "2028-02-28",
+      "dateStatus": "scheduled",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
       "id": "kubernetes-1-37-release",
       "technologyId": "kubernetes",
       "releaseCycleId": "kubernetes-1-37",
@@ -17314,7 +17620,7 @@
       "releaseCycleId": "kubernetes-1-28",
       "type": "end-of-life",
       "title": "Kubernetes 1.28 end of life",
-      "date": "2024-10-28",
+      "date": "2024-10-22",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
@@ -17350,7 +17656,7 @@
       "releaseCycleId": "kubernetes-1-27",
       "type": "end-of-life",
       "title": "Kubernetes 1.27 end of life",
-      "date": "2024-06-28",
+      "date": "2024-07-16",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
@@ -17422,7 +17728,7 @@
       "releaseCycleId": "kubernetes-1-25",
       "type": "end-of-life",
       "title": "Kubernetes 1.25 end of life",
-      "date": "2023-10-27",
+      "date": "2023-10-28",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
@@ -17530,7 +17836,7 @@
       "releaseCycleId": "kubernetes-1-22",
       "type": "end-of-life",
       "title": "Kubernetes 1.22 end of life",
-      "date": "2022-10-28",
+      "date": "2022-12-08",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
@@ -17710,7 +18016,7 @@
       "releaseCycleId": "kubernetes-1-17",
       "type": "end-of-life",
       "title": "Kubernetes 1.17 end of life",
-      "date": "2020-12-25",
+      "date": "2021-01-13",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
@@ -17746,7 +18052,511 @@
       "releaseCycleId": "kubernetes-1-16",
       "type": "end-of-life",
       "title": "Kubernetes 1.16 end of life",
-      "date": "2020-08-04",
+      "date": "2020-09-02",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-15-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-15",
+      "type": "release",
+      "title": "Kubernetes 1.15 released",
+      "date": "2019-06-19",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-15-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-15",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.15 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-15-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-15",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.15 end of life",
+      "date": "2020-05-06",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-14-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-14",
+      "type": "release",
+      "title": "Kubernetes 1.14 released",
+      "date": "2019-03-25",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-14-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-14",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.14 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-14-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-14",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.14 end of life",
+      "date": "2019-12-11",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-13-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-13",
+      "type": "release",
+      "title": "Kubernetes 1.13 released",
+      "date": "2018-12-03",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-13-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-13",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.13 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-13-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-13",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.13 end of life",
+      "date": "2019-10-15",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-12-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-12",
+      "type": "release",
+      "title": "Kubernetes 1.12 released",
+      "date": "2018-09-27",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-12-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-12",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.12 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-12-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-12",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.12 end of life",
+      "date": "2019-07-08",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-11-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-11",
+      "type": "release",
+      "title": "Kubernetes 1.11 released",
+      "date": "2018-06-27",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-11-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-11",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.11 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-11-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-11",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.11 end of life",
+      "date": "2019-05-01",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-10-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-10",
+      "type": "release",
+      "title": "Kubernetes 1.10 released",
+      "date": "2018-03-26",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-10-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-10",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.10 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-10-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-10",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.10 end of life",
+      "date": "2019-02-13",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-9-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-9",
+      "type": "release",
+      "title": "Kubernetes 1.9 released",
+      "date": "2017-12-15",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-9-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-9",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.9 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-9-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-9",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.9 end of life",
+      "date": "2018-09-29",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-8-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-8",
+      "type": "release",
+      "title": "Kubernetes 1.8 released",
+      "date": "2017-09-29",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-8-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-8",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.8 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-8-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-8",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.8 end of life",
+      "date": "2018-07-12",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-7-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-7",
+      "type": "release",
+      "title": "Kubernetes 1.7 released",
+      "date": "2017-06-30",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-7-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-7",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.7 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-7-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-7",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.7 end of life",
+      "date": "2018-04-04",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-6-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-6",
+      "type": "release",
+      "title": "Kubernetes 1.6 released",
+      "date": "2017-03-28",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-6-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-6",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.6 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-6-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-6",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.6 end of life",
+      "date": "2017-11-23",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-5-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-5",
+      "type": "release",
+      "title": "Kubernetes 1.5 released",
+      "date": "2016-12-13",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-5-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-5",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.5 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-5-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-5",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.5 end of life",
+      "date": "2017-10-01",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-4-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-4",
+      "type": "release",
+      "title": "Kubernetes 1.4 released",
+      "date": "2016-09-26",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-4-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-4",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.4 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-4-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-4",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.4 end of life",
+      "date": "2017-04-21",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-3-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-3",
+      "type": "release",
+      "title": "Kubernetes 1.3 released",
+      "date": "2016-07-01",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-3-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-3",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.3 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-3-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-3",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.3 end of life",
+      "date": "2016-11-01",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-2-release",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-2",
+      "type": "release",
+      "title": "Kubernetes 1.2 released",
+      "date": "2016-03-16",
+      "dateStatus": "occurred",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-2-active-support-end",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-2",
+      "type": "active-support-end",
+      "title": "Kubernetes 1.2 active support ends",
+      "date": null,
+      "dateStatus": "unknown",
+      "sourceIds": [
+        "endoflife-date-kubernetes"
+      ]
+    },
+    {
+      "id": "kubernetes-1-2-eol",
+      "technologyId": "kubernetes",
+      "releaseCycleId": "kubernetes-1-2",
+      "type": "end-of-life",
+      "title": "Kubernetes 1.2 end of life",
+      "date": "2016-10-23",
       "dateStatus": "occurred",
       "sourceIds": [
         "endoflife-date-kubernetes"
