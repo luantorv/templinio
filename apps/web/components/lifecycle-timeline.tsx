@@ -222,7 +222,7 @@ export function LifecycleTimeline({
           <div className="timeline-labels" aria-hidden="true">
             <div className="timeline-labels__axis">Cycle</div>
             {historicalEvents.length ? <div>Context<small>Constellation</small></div> : null}
-            {publications.length ? <div>Security<small>Published</small></div> : null}
+            {publications.length ? <div className="timeline-labels__security">Security<small>Published</small></div> : null}
             {selectedCycles.map((cycle) => <div key={cycle.id}>{cycle.name}{cycle.isLts ? <small>LTS</small> : null}</div>)}
           </div>
           <div className="timeline-viewport" ref={viewportRef} tabIndex={0}>

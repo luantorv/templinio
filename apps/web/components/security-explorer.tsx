@@ -18,7 +18,7 @@ function VersionInput({ name, value, onChange }: {
     <label>
       Compare {name} locally
       <input type="text" value={value} maxLength={256} autoComplete="off" spellCheck={false}
-        placeholder="Exact version, e.g. 20.3.16" onChange={(event) => onChange(event.target.value)} />
+        placeholder="Version, e.g. 20.3.16" onChange={(event) => onChange(event.target.value)} />
     </label>
   );
 }
@@ -63,7 +63,7 @@ export function SecurityExplorer({ records, name }: { records: SecurityRecord[];
     <section className="security-explorer" aria-label="Advisory explorer">
       <div className="security-controls">
         <label>Search advisories
-          <input type="search" value={query} placeholder="GHSA, CVE, package or summary" maxLength={160}
+          <input type="search" value={query} placeholder="CVE, GHSA or package" maxLength={160}
             onChange={(event) => update({ advisory: event.target.value || null }, true)} />
         </label>
         <label>GitHub severity

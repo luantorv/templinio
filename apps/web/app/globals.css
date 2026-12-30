@@ -2399,6 +2399,13 @@ a.timeline-event {
 }
 
 /* Sourced package disclosures stay separate from lifecycle status. */
+.timeline-labels .timeline-labels__security {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
 .security-lane-toggle, .cycle-security {
   display: flex;
   flex-wrap: wrap;
