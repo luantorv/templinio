@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — Security v0.3
+
+### Added
+
+- The `/security` explorer and four static advisory pages for selected GitHub-reviewed
+  `@angular/core` records. Search by package, description, GHSA or CVE and filter by GitHub
+  severity. Filter links carry the search through each detail page. Version inputs stay local.
+- Per-branch ranges, literal affected versions, fix boundaries, CVSS vectors and publication
+  histories. Fixed-release dates link to the Angular changelog when independently verified.
+  Missing evidence stays unknown. Withdrawn records retain their historical evidence.
+- A separate, optional publication lane on the Angular timeline. Atlas displays the sample
+  scope on technology pages and links Angular release cycles to version comparison.
+- A versioned, attributed JSON download at `/security/advisories.json`, a public JSON Schema
+  at `/schemas/security.schema.json` and a bounded manual refresh with offline validation.
+
+### Coverage
+
+The sample covers one npm package and four selected advisories. A match describes the version
+evidence in one record. It cannot determine an application's exposure, installation state or
+the effectiveness of a workaround. Other packages and omitted advisories remain unassessed.
+
 ## v0.2 — Constellation
 
 ### Added

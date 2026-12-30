@@ -10,6 +10,7 @@ License for original Templinio work: AGPL-3.0-only
 
 - Security explorer: https://templinio.vercel.app/security
 - Selected npm advisories with individual attribution: https://templinio.vercel.app/security/advisories.json
+- Security JSON Schema: https://templinio.vercel.app/schemas/security.schema.json
 - Coverage is partial. A version match does not establish exploitability or patch installation.
 
 - Atlas catalog: https://templinio.vercel.app/atlas

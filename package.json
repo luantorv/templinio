@@ -20,6 +20,7 @@
     "validate:data": "python -m pipelines.templinio_etl.cli validate data/fixtures/templinio.fixture.json apps/web/public/datasets/*.json && python -m pipelines.templinio_etl.cli validate-constellation apps/web/public/datasets/catalog.json data/constellation.json apps/web/public/relationships/constellation.json",
     "etl:fixture": "python -m pipelines.templinio_etl.cli transform data/fixtures/endoflife-date.nodejs.json data/fixtures/templinio.fixture.json",
     "etl:catalog": "python -m pipelines.templinio_etl.cli fetch-catalog data/catalog.json apps/web/public/datasets",
+    "security:schema": "node packages/security/src/import-osv.ts --schema",
     "security:publish": "node packages/security/src/import-osv.ts --publish",
     "etl:security": "node packages/security/src/import-osv.ts",
     "constellation:publish": "python -m pipelines.templinio_etl.cli publish-constellation data/constellation.json apps/web/public/datasets/catalog.json data/schemas/constellation.schema.json apps/web/public",

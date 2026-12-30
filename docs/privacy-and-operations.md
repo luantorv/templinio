@@ -8,6 +8,12 @@ under `templinio-theme`. External links are explicit; lifecycle data is fetched 
 not by a visitor's browser. As with any hosted static site, the hosting and DNS providers may
 process ordinary request metadata such as IP address and user agent under their own policies.
 
+Security compares npm versions in browser memory against a static, curated snapshot.
+The comparison field is excluded from generated links, browser storage and network lookups.
+Advisory searches and selected severities do enter the URL as `advisory` and `severity`. They
+can appear in history, shared links and hosting logs. Use public identifiers in the search field.
+Manual record refreshes contact OSV from the maintainer's machine using the pinned advisory IDs.
+
 Future project imports are expected to run locally. They must not be uploaded or queried against
 external services by default, and package names that may be private require an explicit privacy
 decision before network lookup.

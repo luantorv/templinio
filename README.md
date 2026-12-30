@@ -6,6 +6,11 @@ Templinio is an open software lifecycle atlas. It is being built to make release
 windows, end-of-life dates, relationships, and security evidence easier to explore without
 hiding uncertainty or provenance.
 
+**Security (v0.3, in development)** adds a [curated Angular snapshot](apps/web/public/security/advisories.json),
+a searchable explorer at `/security`, advisory histories and local npm version comparisons.
+The four records cover part of one package. The [source policy](docs/data-sources.md#github-advisory-database-via-osvdev)
+describes provenance, attribution and refresh limits.
+
 **Constellation (v0.2)** extends the 15-technology Atlas with 15 sourced conceptual relationships
 across 11 technologies, eight first-party sources, and four historical events. It provides bounded
 graph traversal and shares exploration state across the catalog, lifecycle timelines, release-cycle
@@ -46,6 +51,7 @@ Useful commands:
 npm run etl:fixture  # rebuild the stable domain fixture from its recorded API response
 npm run etl:catalog  # fetch and publish the configured 15-product Atlas catalog
 npm run etl:security # fetch the four selected Angular records locally (Node.js 24)
+npm run security:schema # regenerate the portable Security JSON Schema offline
 npm run security:publish # validate and atomically replace the reviewed advisory snapshot
 npm run constellation:publish  # validate and publish curated relations and historical events
 npm run validate:data
@@ -65,6 +71,7 @@ Builds and tests read the committed snapshot offline.
 
 ```text
 apps/web/                 Static web application and public snapshots
+packages/security/        OSV normalization, snapshot selection and npm version matching
 packages/schema/          Runtime schema, inferred TypeScript types, and tests
 pipelines/templinio_etl/  Extraction, normalization, validation, atomic publication
 data/catalog.json         Curated Atlas product list and original descriptions

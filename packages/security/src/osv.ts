@@ -49,9 +49,9 @@ export const osvAdvisorySchema = z.object({
   id: identifier,
   aliases: z.array(identifier).default([]),
   modified: osvTimestamp,
-  published: osvTimestamp.nullish(),
+  published: osvTimestamp.nullable().default(null),
   withdrawn: osvTimestamp.optional(),
-  summary: text.nullish(),
+  summary: text.nullable().default(null),
   severity: z.array(severity).default([]),
   affected: z.array(affected).default([]),
   references: z.array(z.object({
@@ -61,11 +61,9 @@ export const osvAdvisorySchema = z.object({
 }).refine((record) =>
   !record.severity.length || !record.affected.some((entry) => entry.severity.length), {
   message: "Choose either advisory or package severity",
-}).transform((record) => ({
+}).overwrite((record) => ({
   ...record,
   aliases: [...new Set(record.aliases)].filter((alias) => alias !== record.id).sort(),
-  published: record.published ?? null,
-  summary: record.summary ?? null,
 }));
 
 export type SecurityAdvisory = z.output<typeof osvAdvisorySchema>;

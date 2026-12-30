@@ -44,7 +44,7 @@ export default function ResourcesPage() {
               <span>Security · v0.3</span>
               <h3>Angular advisories</h3>
               <p>Selected npm ranges, fixed versions, severity and record-level attribution under CC BY 4.0.</p>
-              <div><a href="/security/advisories.json">JSON</a><a href="/security">Explorer</a></div>
+              <div><a href="/security/advisories.json">JSON</a><a href="/schemas/security.schema.json">Schema</a><a href="/security">Explorer</a></div>
             </article>
             <article>
               <span>Complete catalog</span>

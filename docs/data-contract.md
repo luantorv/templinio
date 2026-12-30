@@ -1,4 +1,4 @@
-# Atlas and Constellation data contracts
+# Atlas, Constellation and Security data contracts
 
 Atlas publishes the same validated snapshot in JSON and Markdown. JSON is the normative format;
 Markdown is a deterministic projection for reading and text-oriented tools.
@@ -11,6 +11,30 @@ Markdown is a deterministic projection for reading and text-oriented tools.
 - `/llms.txt` lists canonical resources and the minimum temporal semantics an agent must preserve.
 - `/relationships/constellation.json` and `.md` publish the curated conceptual relationship graph.
 - `/schemas/constellation.schema.json` exposes its independent JSON Schema.
+- `/security/advisories.json` provides the curated Angular advisory selection.
+- `/schemas/security.schema.json` provides its Draft 2020-12 structural JSON Schema.
+
+## Security 0.3.0
+
+Security has its own `schemaVersion`. Its scope is the assertion that Atlas technology `angular`
+maps to npm `@angular/core` for the selected records. Each item contains the provider's GitHub
+rating, the normalized advisory and attribution metadata. Preserve `source` alongside the record,
+including the modification notice and license link. `source.retrievedAt` measures the age of the
+local copy. `advisory.modified` is the upstream record timestamp.
+
+The snapshot preserves the [OSV event model](https://ossf.github.io/osv-schema/#evaluation).
+A literal version or any matching range provides positive evidence. An introduction is inclusive.
+A fixed boundary is exclusive, a last affected boundary is inclusive, and a limit alone cannot
+prove a fix. A zero introduction starts at the beginning of version history. Check withdrawals
+first. Preserve aliases within each record, including multiple identifiers for one issue.
+Missing values remain unknown. Empty lists can reflect incomplete coverage.
+
+Regenerate the canonical and public schemas with `npm run security:schema`. The portable schema
+covers record structure. Repository validation additionally enforces the reviewed ID list, exact
+attribution, package identity, event combinations and mutually exclusive severity scopes.
+Tests check both schema copies against the generated contract and the actual public data.
+See [comparison semantics](architecture.md#security-advisory-normalization-and-matching) and
+[refresh policy](data-sources.md#github-advisory-database-via-osvdev).
 
 ## Version 0.2.0
 

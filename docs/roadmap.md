@@ -17,7 +17,8 @@ not promised.
 
 Constellation v0.2 adds sourced conceptual relationships, historical events, bounded graph
 exploration, and URL state shared with Atlas. See the [release notes](../CHANGELOG.md) for its
-coverage and limitations. The next planned milestone is Security v0.3.
+coverage and limitations. Security v0.3 is in development on `feat/security`. The first sample connects
+four advisories for `@angular/core` to Angular in Atlas. Other packages are outside coverage.
 
 Atlas remains a valid standalone product even if later milestones are never built. Relationship
 graphs do not prove dependency or security impact, advisory matches do not prove exploitability,

@@ -58,4 +58,14 @@ export const securitySnapshotSchema = z.strictObject({
   message: "Expected each selected advisory exactly once",
 });
 
+/** Portable structure. The reviewed ID set and source-to-record checks run separately. */
+export function securityJsonSchema() {
+  return {
+    $id: "urn:templinio:schema:security:0.3.0",
+    title: "Templinio Security advisory selection",
+    description: "Partial npm coverage. See each record for attribution and retrieval time.",
+    ...z.toJSONSchema(securitySnapshotSchema, { target: "draft-2020-12" }),
+  };
+}
+
 export type SecurityRecord = z.output<typeof recordSchema>;

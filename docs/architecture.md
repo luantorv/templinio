@@ -72,6 +72,24 @@ accessible evidence list for every filtered edge, bounded one- or two-hop traver
 shareable selections. Historical context remains separate from lifecycle support events. No
 graph traversal is interpreted as an additional claim or as a resolved package dependency.
 
+## Security snapshot and coverage
+
+The Security 0.3.0 dataset lives at `/security/advisories.json`. Its
+[Zod contract](../packages/security/src/snapshot.ts) checks the exact reviewed set and attribution.
+The static web build validates that the covered technology exists in the Atlas catalog. This
+package mapping is explicit. Constellation edges and release-cycle labels never extend coverage.
+The oldest retrieval time controls the freshness warning. Public JSON and static pages use the
+same records and tests verify the normalized round trip.
+
+The optional Atlas lane groups publications on the same UTC day into a single count with a
+link to the corresponding evidence. Unknown dates stay in the text list. Each advisory keeps
+its own publication, modification and withdrawal dates. The timeline distinguishes OSV fix
+versions from release dates independently recorded in the
+[Angular changelog](https://github.com/angular/angular/blob/main/CHANGELOG.md) and its
+[archived entries](https://github.com/angular/angular/blob/12.0.0/CHANGELOG.md).
+A missing changelog entry leaves the date unknown. Publication, discovery, mitigation,
+patch release and local installation are distinct facts.
+
 ## Security advisory normalization and matching
 
 `osvAdvisorySchema.safeParse(input)` in `@templinio/security` validates one local record against

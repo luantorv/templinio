@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promise
 import { join, resolve } from "node:path";
 import { z } from "zod";
 import {
-  githubSeverity, packageName, recordSchema, securitySnapshotSchema, selectedIds,
+  githubSeverity, packageName, recordSchema, securityJsonSchema, securitySnapshotSchema, selectedIds,
   sourceFor, technologyId, type SelectedId,
 } from "./snapshot.ts";
 
@@ -91,10 +91,18 @@ export async function publishSecurity(directory: string, output: string) {
 
 if (import.meta.main) {
   const directory = resolve(import.meta.dirname, "../../../data/security-local");
-  if (process.argv[2] === "--publish") {
+  if (process.argv[2] === "--schema") {
+    const name = "security.schema.json";
+    const schema = securityJsonSchema();
+    for (const target of ["data/schemas", "apps/web/public/schemas"]) {
+      console.log(await replaceJson(resolve(import.meta.dirname, "../../..", target), name, schema));
+    }
+  } else if (process.argv[2] === "--publish") {
     const output = resolve(import.meta.dirname, "../../../apps/web/public/security");
     console.log(await publishSecurity(directory, output));
-  } else {
+  } else if (!process.argv[2]) {
     for (const id of selectedIds) console.log(await importSelectedAdvisory(directory, id));
+  } else {
+    throw new Error("Expected --schema, --publish or no argument for a manual refresh");
   }
 }
