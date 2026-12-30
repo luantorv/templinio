@@ -24,8 +24,8 @@ pages, and graph through URLs. See the [release notes](CHANGELOG.md) for scope a
 - A dependency-free Python ETL that reads a curated set from the endoflife.date v1 API,
   normalizes its temporal states, validates references, and publishes product and aggregate
   snapshots atomically.
-- A weekly refresh workflow that verifies a complete candidate snapshot and opens a pull request
-  against `staging` instead of writing directly to a deployment branch.
+- [Weekly and manual refreshes](docs/privacy-and-operations.md#weekly-data-updates) for Atlas,
+  Constellation and Security with separate review branches targeting `staging`.
 - Fixtures for occurred, scheduled, and unknown dates.
 - A separately versioned Constellation contract with direction, temporal validity, historical
   events, and deterministic JSON/Markdown publication.
@@ -53,6 +53,7 @@ npm run etl:catalog  # fetch and publish the configured 15-product Atlas catalog
 npm run etl:security # fetch the four selected Angular records locally (Node.js 24)
 npm run security:schema # regenerate the portable Security JSON Schema offline
 npm run security:publish # validate and atomically replace the reviewed advisory snapshot
+npm run etl:constellation # recheck the eight pinned pages and republish curated evidence
 npm run constellation:publish  # validate and publish curated relations and historical events
 npm run validate:data
 npm run build        # static output: apps/web/out

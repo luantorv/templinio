@@ -23,6 +23,7 @@
     "security:schema": "node packages/security/src/import-osv.ts --schema",
     "security:publish": "node packages/security/src/import-osv.ts --publish",
     "etl:security": "node packages/security/src/import-osv.ts",
+    "etl:constellation": "python -m pipelines.templinio_etl.cli refresh-constellation data/constellation.json apps/web/public/datasets/catalog.json && npm run constellation:publish",
     "constellation:publish": "python -m pipelines.templinio_etl.cli publish-constellation data/constellation.json apps/web/public/datasets/catalog.json data/schemas/constellation.schema.json apps/web/public",
     "check": "npm run lint && npm run typecheck && npm run test && npm run validate:data && npm run build"
   },

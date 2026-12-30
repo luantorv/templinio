@@ -12,11 +12,37 @@ Security compares npm versions in browser memory against a static, curated snaps
 The comparison field is excluded from generated links, browser storage and network lookups.
 Advisory searches and selected severities do enter the URL as `advisory` and `severity`. They
 can appear in history, shared links and hosting logs. Use public identifiers in the search field.
-Manual record refreshes contact OSV from the maintainer's machine using the pinned advisory IDs.
+Manual and scheduled Security refreshes contact OSV with the pinned public advisory IDs.
 
 Future project imports are expected to run locally. They must not be uploaded or queried against
 external services by default, and package names that may be private require an explicit privacy
 decision before network lookup.
+
+## Weekly data updates
+
+| Workflow | Monday UTC | Review branch | Local equivalent |
+| --- | --- | --- | --- |
+| Update Atlas data | 07:17 | `automation/atlas-data` | `npm run etl:catalog` |
+| Update Constellation data | 08:17 | `automation/constellation-data` | `npm run etl:constellation` |
+| Update Security data | 09:17 | `automation/security-data` | `npm run etl:security` then `npm run security:publish` |
+
+Each workflow also offers **Run workflow** in GitHub Actions. GitHub discovers scheduled jobs on
+the [default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Install the entry points and shared workflow on `main` and the matching ETL on `staging` before
+using the schedules. Enable GitHub Actions to create pull requests. The shared job checks out
+`staging`, stages only the selected dataset, runs `npm run check` and checks the diff. The job
+allows 20 minutes. It runs once per dataset at a time. The write token is exposed to the
+publication step only. Bot pushes use a lease and target the three dedicated branches.
+
+A clean diff ends the run. Changed retrieval times count as freshness evidence. The bot opens a PR
+against `staging` or updates its existing head. Reserve the automation branches for generated
+commits. For manual corrections, edit the source selection or editorial data through a separate
+branch. Check source and license changes, retained dates, withdrawals, unexpected range changes
+and the latest run summary before merging. The final release to production stays separate.
+A failure keeps the previously reviewed aggregate in place. Resolve the source or validation
+issue and rerun that dataset through **Run workflow**. If another update has landed, start again
+from current `staging`. The full checks run before publication even when GitHub suppresses
+follow-up events created by its built-in token.
 
 ## Budget
 

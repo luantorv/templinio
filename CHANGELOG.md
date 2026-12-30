@@ -14,6 +14,10 @@
   scope on technology pages and links Angular release cycles to version comparison.
 - A versioned, attributed JSON download at `/security/advisories.json`, a public JSON Schema
   at `/schemas/security.schema.json` and a bounded manual refresh with offline validation.
+- Separate weekly and manual refreshes for Constellation and Security, with validated
+  snapshots proposed through dataset-specific pull requests against `staging`. Constellation
+  retains previous retrieval dates for sources awaiting review. Security requires every
+  selected record to pass validation before replacing the aggregate.
 
 ### Coverage
 

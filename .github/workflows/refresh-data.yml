@@ -1,0 +1,95 @@
+name: Verify and propose data updates
+
+on:
+  workflow_call:
+    inputs:
+      dataset:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    env:
+      DATASET: ${{ inputs.dataset }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out staging
+        uses: actions/checkout@v7
+        with:
+          ref: staging
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install ruff==0.17.4
+
+      - name: Refresh selected snapshot
+        run: |
+          case "$DATASET" in
+            Atlas)
+              npm run etl:catalog
+              git add -- apps/web/public/datasets
+              ;;
+            Constellation)
+              npm run etl:constellation
+              git add -- data/constellation.json apps/web/public/relationships/constellation.{json,md}
+              ;;
+            Security)
+              npm run etl:security
+              npm run security:publish
+              git add -- apps/web/public/security/advisories.json
+              ;;
+            *)
+              echo "Unknown dataset" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Verify repository and staged snapshot
+        run: |
+          npm run check
+          git diff --cached --check
+          git diff --exit-code
+
+      - name: Propose changes against staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "No changes to $DATASET." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="automation/${DATASET,,}-data"
+          title="chore(data): refresh $DATASET snapshots"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git commit -m "$title"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push --force-with-lease origin "HEAD:$branch"
+
+          number=$(gh pr list --base staging --head "$branch" --state open --json number --jq '.[0].number')
+          if [[ -z "$number" ]]; then
+            gh pr create --base staging --head "$branch" --title "$title" \
+              --body "Automated $DATASET refresh. Review source dates, coverage and any warnings in the [workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The full repository checks passed."
+          else
+            echo "Updated $DATASET PR #$number" >> "$GITHUB_STEP_SUMMARY"
+          fi

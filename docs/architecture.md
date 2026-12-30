@@ -46,10 +46,10 @@ snapshot succeeds. The API client uses a finite timeout, a fixed HTTPS origin, b
 and capped exponential retries for rate limits and transient network or hosting failures. Permanent
 HTTP errors fail immediately.
 
-A weekly GitHub Actions job starts from `staging`, runs the complete ETL and repository check, then
-updates a dedicated branch and opens a pull request. It never writes directly to `staging` or
-`main`, so the committed snapshot remains the last reviewed valid publication. The web client
-shows a freshness warning once that snapshot is 14 days old, including when no redeploy occurred.
+Atlas, Constellation and Security have separate [scheduled and manual refreshes](privacy-and-operations.md#weekly-data-updates).
+Each candidate starts from `staging` and runs the full repository checks before a bot opens or
+updates a dataset-specific pull request. The committed copy remains the last reviewed publication.
+The browser warns when the lifecycle or Security snapshot reaches 14 days of age.
 
 ## Constellation boundary
 

@@ -11,6 +11,7 @@ from .catalog import load_catalog_products, normalize_catalog, publish_catalog
 from .constellation import catalog_technology_ids, publish_constellation
 from .io import fetch_product, fetch_products, load_json, publish_json
 from .normalize import normalize_endoflife_product
+from .review import refresh_constellation
 from .validate import validate_constellation, validate_dataset
 
 
@@ -40,6 +41,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     validate_constellation_command.add_argument("catalog", type=Path)
     validate_constellation_command.add_argument("input", type=Path, nargs="+")
+
+    refresh = commands.add_parser(
+        "refresh-constellation", help="recheck pinned evidence before refreshing retrieval dates"
+    )
+    refresh.add_argument("input", type=Path)
+    refresh.add_argument("catalog", type=Path)
 
     constellation = commands.add_parser(
         "publish-constellation", help="validate and publish Constellation data and schema"
@@ -72,6 +79,10 @@ def main() -> None:
         for input_path in arguments.input:
             validate_constellation(load_json(input_path), technology_ids)
             print(f"valid: {input_path}")
+        return
+
+    if arguments.command == "refresh-constellation":
+        refresh_constellation(arguments.input, arguments.catalog)
         return
 
     if arguments.command == "publish-constellation":

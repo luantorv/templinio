@@ -1,0 +1,20 @@
+name: Update Security data
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-security-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    uses: ./.github/workflows/refresh-data.yml
+    with:
+      dataset: Security

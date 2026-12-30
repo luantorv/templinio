@@ -58,12 +58,12 @@ External references retain their own terms. Keep attribution with any redistribu
 from `https://api.osv.dev/v1/vulns/{id}`. OSV currently documents no rate limit.
 The importer allows ten seconds including body transfer, caps decoded data at 512 KiB, and
 rejects redirects. Any status other than 200, including 404, 429 and 5xx, ends the run without
-retry. The browser and CI make zero OSV requests. The pilot uses a local file between manual
-refreshes, with no dependency on browser CORS or HTTP cache headers.
+retry. The browser and offline checks use the committed file. The manual importer and the
+weekly Security job contact OSV only for the pinned IDs. The site needs no browser CORS access.
 
 The importer verifies the primary ID, GitHub review flag, npm identity and upstream record path
 on every affected entry. The modification date comes from OSV and the retrieval date from the
-local clock. A missing publication date remains unknown. A withdrawn advisory can replace the
+runner clock. A missing publication date remains unknown. A withdrawn advisory can replace the
 active snapshot even when its affected list is empty. A failed fetch or validation leaves the
 previous file intact. A successful run atomically replaces only the selected file in
 `data/security-local/`, outside the published site. Review the staged files before running `npm run security:publish` offline.
@@ -71,7 +71,8 @@ This validates the exact selection, package and attribution, then atomically rep
 `apps/web/public/security/advisories.json`. A failed refresh can leave a mixture of retrieval dates
 in staging. Re-run the fetch before publishing. Each record retains its own timestamp.
 To remove coverage, edit the selection in `packages/security/src/snapshot.ts`, remove the local
-file, regenerate the aggregate and review the diff. Tests use synthetic and committed data offline.
+file, regenerate the aggregate and review the diff. The [Security workflow](privacy-and-operations.md#weekly-data-updates)
+performs both steps in a clean checkout. Tests use synthetic and committed data offline.
 
 References:
 
@@ -109,3 +110,18 @@ automation has actually rechecked the page.
 Forks, license changes, and historical milestones follow the same source policy but are modeled
 as events rather than relationships. A historical event must identify its date status and source;
 it must not be presented as a release-support milestone or used to infer a dependency edge.
+
+
+### Rechecking Constellation evidence
+
+`npm run etl:constellation` validates the curated file against Atlas before making requests.
+The [reviewed selection](../pipelines/templinio_etl/review.py) pins the eight source IDs and exact
+HTTPS URLs, with text markers for each documented claim. Recheck markers when editing a claim.
+Each page gets one sequential request, a 12-second socket timeout and a 2 MiB response cap.
+Redirects, HTTP failures, unavailable pages, non-HTML content or missing markers retain the
+original `retrievedAt` and flag the source for human review in the job summary.
+If all checks fail the command stops before writing the snapshot. Partial success changes only
+confirmed retrieval timestamps and the aggregate generation time. The job republishes the JSON
+and Markdown projections from the reviewed file. A marker check cannot approve a new claim,
+change a license or infer a relationship. Review changes in meaning manually.
+`npm run constellation:publish` remains the offline command for editorial updates.
