@@ -39,6 +39,44 @@ References:
 - <https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE>
 - <https://github.com/endoflife-date/endoflife.date/blob/master/CHANGELOG_API.md>
 
+## GitHub Advisory Database via OSV.dev
+
+The Security pilot accepts one [GitHub-reviewed Angular advisory](https://github.com/advisories/GHSA-prjf-86w9-mfqv)
+for the npm package `@angular/core`. GitHub distributes its advisory database under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution and adaptation require
+credit, a license link, retention of applicable notices and an indication of changes. GitHub accepts
+a link to the individual record for attribution. OSV.dev lists different licenses by provider.
+Review the source and its notices separately before extending this selection.
+
+The local JSON carries the GitHub Advisory Database credit, advisory and upstream file links,
+OSV API endpoint, UTC retrieval time, license and modification notice. OSV may enrich records.
+Templinio selects fields, sorts and deduplicates aliases and omits the detailed narrative.
+External references retain their own terms. Keep the attribution with any future public output
+and review its retained fields and notices before publication.
+
+`npm run etl:security` uses Node.js 24 to make a single server-side GET to
+`https://api.osv.dev/v1/vulns/GHSA-prjf-86w9-mfqv`. OSV currently documents no rate limit.
+The importer allows ten seconds including body transfer, caps decoded data at 512 KiB, and
+rejects redirects. Any status other than 200, including 404, 429 and 5xx, ends the run without
+retry. The browser and CI make zero OSV requests. The pilot uses a local file between manual
+refreshes, with no dependency on browser CORS or HTTP cache headers.
+
+The importer verifies the primary ID, GitHub review flag, npm identity and upstream record path
+on every affected entry. The modification date comes from OSV and the retrieval date from the
+local clock. A missing publication date remains unknown. A withdrawn advisory can replace the
+active snapshot even when its affected list is empty. A failed fetch or validation leaves the
+previous file intact. A successful run atomically replaces only the selected file in
+`data/security-local/`, outside the published site. To retire the pilot, remove its command,
+importer and local JSON. Offline tests use synthetic evidence under the pinned identifier.
+
+References:
+
+- [GitHub Advisory Database terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-advisory-database)
+- [CC BY 4.0 attribution conditions](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3)
+- [OSV data sources](https://google.github.io/osv.dev/data/)
+- [OSV API limits](https://google.github.io/osv.dev/api/)
+- [OSV lookup by ID](https://google.github.io/osv.dev/get-v1-vulns/)
+
 ## Adding a source
 
 Before integration, document:

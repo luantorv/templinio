@@ -45,6 +45,7 @@ Useful commands:
 ```sh
 npm run etl:fixture  # rebuild the stable domain fixture from its recorded API response
 npm run etl:catalog  # fetch and publish the configured 15-product Atlas catalog
+npm run etl:security # refresh the single local Angular advisory pilot (Node.js 24)
 npm run constellation:publish  # validate and publish curated relations and historical events
 npm run validate:data
 npm run build        # static output: apps/web/out
@@ -54,6 +55,10 @@ The networked catalog command fetches only the products listed in `data/catalog.
 validates every product and the aggregate before publishing individual JSON and Markdown files,
 then replaces `catalog.json` last so the site keeps its previous valid snapshot if an earlier
 step fails.
+
+The optional [Security pilot](docs/data-sources.md#github-advisory-database-via-osvdev) writes
+one normalized, attributed record under `data/security-local/`. The directory is ignored by Git
+and outside the static export. Tests use synthetic data and run offline.
 
 ## Repository map
 

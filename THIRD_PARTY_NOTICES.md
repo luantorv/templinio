@@ -5,6 +5,11 @@ their own licenses.
 
 ## Data
 
+- **GitHub Advisory Database**, via OSV.dev — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The local [Angular pilot](https://github.com/advisories/GHSA-prjf-86w9-mfqv) retains selected
+  fields from the OSV-enriched record and normalizes aliases. Attribution and the original record
+  link travel with the local snapshot.
+
 - **endoflife.date API response and project data** — MIT License; source:
   <https://github.com/endoflife-date/endoflife.date>. Each published snapshot also carries its
   source URL, retrieval time, and license URL. Linked upstream material may have different terms.
