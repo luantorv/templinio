@@ -72,24 +72,29 @@ accessible evidence list for every filtered edge, bounded one- or two-hop traver
 shareable selections. Historical context remains separate from lifecycle support events. No
 graph traversal is interpreted as an additional claim or as a resolved package dependency.
 
-## Security range comparison
+## Security advisory matching
 
-`@templinio/security` compares an npm version with the `ranges` of one OSV affected package
-after the caller has checked its identity. It uses [OSV events](https://ossf.github.io/osv-schema/#evaluation)
+`matchNpmAdvisory(name, version, advisory)` in `@templinio/security` evaluates a single OSV
+record. A UTC withdrawal timestamp yields `withdrawn` before version matching. The evaluator
+checks every entry with the exact npm package name and ecosystem. A version matches if it is
+listed verbatim in `versions` or falls inside an affected range. Missing package evidence yields
+`unknown`. The caller is responsible for selecting the advisory and validating its metadata.
+
+`matchNpmRanges(version, ranges)` evaluates just the supplied ranges for a known package.
+It uses [OSV events](https://ossf.github.io/osv-schema/#evaluation)
 and [SemVer precedence](https://semver.org/#spec-item-11), including prereleases. Each supported
 range consists of alternating introductions and optional closures in version order.
 
-| Result | Evidence from the supplied ranges |
+| Result | Evidence from the supplied versions and ranges |
 | --- | --- |
-| `confirmed` | An exact version falls inside at least one supported interval. |
-| `not_affected` | Every range can be evaluated and excludes the exact version. |
+| `confirmed` | An exact version is listed or falls inside at least one supported interval. |
+| `not_affected` | All supplied evidence for the package can be evaluated and excludes the exact version. |
 | `potential` | An npm constraint is unresolved or a GIT or ECOSYSTEM range needs another comparator. |
 | `unknown` | Evidence is missing, malformed, ambiguous or beyond the comparator's numeric precision. |
 
-A positive interval takes precedence over incomplete evidence. Otherwise unknown evidence takes
-precedence over potential matches. Callers must also check explicit OSV version lists and withdrawal
-status before drawing conclusions about an advisory. Range membership alone establishes neither
-exploitability nor whether a fix has been installed.
+A positive match takes precedence over incomplete evidence. Otherwise unknown evidence takes
+precedence over potential matches. Results describe version membership only. Exploitability and
+the installation of a fix require independent evidence.
 
 ## Shareable exploration
 

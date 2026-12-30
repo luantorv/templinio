@@ -80,22 +80,88 @@ function matchRange(version: SemVer, range: unknown): RangeMatch {
   return affected && withinLimit ? "confirmed" : "not_affected";
 }
 
-/** Compare one npm package against its OSV ranges, after package identity is established. */
-export function matchNpmRanges(version: string | null, ranges: unknown): RangeMatch {
-  if (!Array.isArray(ranges) || ranges.length === 0 || !version?.trim()) return "unknown";
+function resolveVersion(version: string | null): SemVer | "potential" | "unknown" {
+  if (!version?.trim() || version.length > 256) return "unknown";
   const resolved = exactVersion(version);
-  if (!resolved) {
-    if (version.length > 256 || parse(version)) return "unknown";
-    return validRange(version) ? "potential" : "unknown";
-  }
+  if (resolved) return resolved;
+  if (parse(version)) return "unknown";
+  return validRange(version) ? "potential" : "unknown";
+}
 
+function combine(left: RangeMatch, right: RangeMatch): RangeMatch {
+  if (left === "confirmed" || right === "confirmed") return "confirmed";
+  if (left === "unknown" || right === "unknown") return "unknown";
+  if (left === "potential" || right === "potential") return "potential";
+  return "not_affected";
+}
+
+function matchRanges(resolved: SemVer, ranges: unknown[]): RangeMatch {
   let result: RangeMatch = "not_affected";
   for (const range of ranges) {
-    const match = matchRange(resolved, range);
-    if (match === "confirmed") return match;
-    if (match === "unknown" || (match === "potential" && result === "not_affected")) {
-      result = match;
-    }
+    result = combine(result, matchRange(resolved, range));
+    if (result === "confirmed") break;
   }
   return result;
+}
+
+/** Compare one npm package against its OSV ranges, after package identity is established. */
+export function matchNpmRanges(version: string | null, ranges: unknown): RangeMatch {
+  if (!Array.isArray(ranges) || ranges.length === 0) return "unknown";
+  const resolved = resolveVersion(version);
+  return typeof resolved === "string" ? resolved : matchRanges(resolved, ranges);
+}
+
+function matchAffected(version: SemVer, entry: Record<string, unknown>): RangeMatch {
+  const { versions, ranges } = entry;
+  // OSV enumerates literal version strings, including any build metadata.
+  if (Array.isArray(versions) && versions.includes(version.raw)) return "confirmed";
+  const hasVersions = Array.isArray(versions) && versions.length > 0;
+  const hasRanges = Array.isArray(ranges) && ranges.length > 0;
+  if (!hasVersions && !hasRanges) return "unknown";
+  const rangeMatch = hasRanges ? matchRanges(version, ranges) : "not_affected";
+  if (rangeMatch === "confirmed") return rangeMatch;
+  if (versions !== undefined &&
+      (!Array.isArray(versions) || versions.some((value) => !exactVersion(value)))) {
+    return "unknown";
+  }
+  if (ranges !== undefined && !Array.isArray(ranges)) return "unknown";
+  return rangeMatch;
+}
+
+export type AdvisoryMatch = RangeMatch | "withdrawn";
+
+/** Evaluate one OSV record for a specific npm package. Withdrawal supersedes all matches. */
+export function matchNpmAdvisory(
+  name: string,
+  version: string | null,
+  advisory: unknown,
+): AdvisoryMatch {
+  if (!advisory || typeof advisory !== "object") return "unknown";
+  if ("withdrawn" in advisory) {
+    const date = advisory.withdrawn;
+    if (typeof date !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(date)) {
+      return "unknown";
+    }
+    const timestamp = Date.parse(date);
+    if (!Number.isFinite(timestamp)) return "unknown";
+    return new Date(timestamp).toISOString().startsWith(date.slice(0, 19)) ? "withdrawn" : "unknown";
+  }
+  if (!name.trim() || !("affected" in advisory) || !Array.isArray(advisory.affected)) {
+    return "unknown";
+  }
+  const resolved = resolveVersion(version);
+  let result: RangeMatch | undefined;
+  for (const entry of advisory.affected) {
+    const pkg = entry?.package;
+    if (typeof pkg?.ecosystem !== "string" || !pkg.ecosystem.trim() ||
+        typeof pkg.name !== "string" || !pkg.name.trim()) {
+      result = "unknown";
+      continue;
+    }
+    if (pkg.ecosystem !== "npm" || pkg.name !== name) continue;
+    const match = typeof resolved === "string" ? resolved : matchAffected(resolved, entry);
+    if (match === "confirmed") return match;
+    result = combine(result ?? "not_affected", match);
+  }
+  return result ?? "unknown";
 }
