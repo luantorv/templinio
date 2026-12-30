@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { parse, validRange, type SemVer } from "semver";
+import { osvTimestamp } from "./osv";
+
+export { osvAdvisorySchema, type SecurityAdvisory } from "./osv";
 
 export type RangeMatch = "confirmed" | "potential" | "not_affected" | "unknown";
 
@@ -138,13 +141,7 @@ export function matchNpmAdvisory(
 ): AdvisoryMatch {
   if (!advisory || typeof advisory !== "object") return "unknown";
   if ("withdrawn" in advisory) {
-    const date = advisory.withdrawn;
-    if (typeof date !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(date)) {
-      return "unknown";
-    }
-    const timestamp = Date.parse(date);
-    if (!Number.isFinite(timestamp)) return "unknown";
-    return new Date(timestamp).toISOString().startsWith(date.slice(0, 19)) ? "withdrawn" : "unknown";
+    return osvTimestamp.safeParse(advisory.withdrawn).success ? "withdrawn" : "unknown";
   }
   if (!name.trim() || !("affected" in advisory) || !Array.isArray(advisory.affected)) {
     return "unknown";

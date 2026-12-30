@@ -72,13 +72,25 @@ accessible evidence list for every filtered edge, bounded one- or two-hop traver
 shareable selections. Historical context remains separate from lifecycle support events. No
 graph traversal is interpreted as an additional claim or as a resolved package dependency.
 
-## Security advisory matching
+## Security advisory normalization and matching
 
-`matchNpmAdvisory(name, version, advisory)` in `@templinio/security` evaluates a single OSV
+`osvAdvisorySchema.safeParse(input)` in `@templinio/security` validates one local record against
+the [OSV subset](https://ossf.github.io/osv-schema/) used for version matching. It preserves the
+original ID, deduplicates and sorts aliases within that record, and keeps records independent even
+when they share an alias. Related and upstream IDs are excluded from the alias list.
+
+The record requires a UTC modification timestamp. Missing publication dates and summaries become
+`null`. A withdrawal timestamp remains attached to its record. Ratings retain the supplied method,
+score string and optional source at either advisory or package scope. An empty rating list means
+the source supplied no rating at that scope. Each fix stays attached to its package and range.
+The schema accepts HTTP(S) references and requires a package name and ecosystem for every affected
+entry. Invalid input fails as a unit so dropping a malformed range cannot silently narrow coverage.
+
+`matchNpmAdvisory(name, version, advisory)` evaluates a single OSV
 record. A UTC withdrawal timestamp yields `withdrawn` before version matching. The evaluator
 checks every entry with the exact npm package name and ecosystem. A version matches if it is
 listed verbatim in `versions` or falls inside an affected range. Missing package evidence yields
-`unknown`. The caller is responsible for selecting the advisory and validating its metadata.
+`unknown`. Pass the parsed record to the matcher after successful validation.
 
 `matchNpmRanges(version, ranges)` evaluates just the supplied ranges for a known package.
 It uses [OSV events](https://ossf.github.io/osv-schema/#evaluation)
