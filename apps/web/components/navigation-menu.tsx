@@ -7,6 +7,7 @@ import { ExplorationLink } from "./exploration-link";
 
 const navigationItems = [
   { href: "/constellation", label: "Constellation", description: "Relationship graph" },
+  { href: "/security", label: "Security", description: "Advisories and version ranges" },
   { href: "/resources", label: "Resources", description: "Schemas and datasets" },
   { href: "/#foundation", label: "Foundation", description: "Project principles" },
 ];

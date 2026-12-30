@@ -32,6 +32,7 @@ export default function Home() {
             </p>
             <div className="hero__actions">
               <a className="button button--primary" href="/atlas">Explore the Atlas</a>
+              <a className="button" href="/security">Security advisories</a>
               <a className="button" href={source.url} rel="noreferrer" target="_blank">
                 Verify the source <span aria-hidden="true">↗</span>
               </a>

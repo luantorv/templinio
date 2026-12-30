@@ -30,7 +30,8 @@ export function explorationSearchForPath(pathname: string, search: string) {
 export function explorationHref(href: string, search: string) {
   const [pathAndQuery, hash] = href.split("#", 2);
   const [pathname, query] = pathAndQuery.split("?", 2);
-  if (pathname !== "/atlas" && pathname !== "/constellation" && !pathname.startsWith("/atlas/")) return href;
+  const securityRoute = pathname === "/security" || pathname.startsWith("/security/");
+  if (!securityRoute && pathname !== "/atlas" && pathname !== "/constellation" && !pathname.startsWith("/atlas/")) return href;
   const current = new URLSearchParams(search);
   const destination = new URLSearchParams(query);
   const parameters = new URLSearchParams();
@@ -38,6 +39,12 @@ export function explorationHref(href: string, search: string) {
     const value = current.get(key);
     if (value !== null) parameters.set(key, value);
   });
+  if (securityRoute) {
+    for (const key of ["advisory", "severity"]) {
+      const value = current.get(key);
+      if (value) parameters.set(key, value);
+    }
+  }
   const technologyId = /^\/atlas\/([^/]+)(?:\/|$)/.exec(pathname)?.[1]
     ?? destination.get("technology");
   if (technologyId && technologyId !== current.get("technology")) {

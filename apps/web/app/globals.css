@@ -2397,3 +2397,77 @@ a.timeline-event {
     forced-color-adjust: auto;
   }
 }
+
+/* Sourced package disclosures stay separate from lifecycle status. */
+.security-lane-toggle, .cycle-security {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 1rem 0;
+  color: var(--text-muted);
+}
+
+.security-lane-toggle input {
+  accent-color: var(--accent);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.timeline-lane--security {
+  background: color-mix(in srgb, var(--warning) 5%, transparent);
+}
+
+.security-date {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--warning);
+  background: var(--surface);
+  color: var(--warning);
+  font: 500 0.83rem var(--font-mono);
+  text-decoration: none;
+}
+
+.security-date:hover, .security-date:focus-visible {
+  background: var(--warning);
+  color: var(--canvas);
+}
+
+.security-publications {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+  margin-block-end: var(--space-6);
+}
+
+.security-publications article {
+  padding: var(--space-5);
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+  overflow-wrap: anywhere;
+  scroll-margin-top: var(--space-6);
+}
+
+.security-publications article:target {
+  outline: 2px solid var(--signal);
+}
+
+.security-publications h3 {
+  margin-top: var(--space-3);
+}
+
+.cycle-security {
+  width: min(calc(100% - 2rem), 84rem);
+  margin: var(--space-5) auto 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cycle-security a {
+  color: var(--signal);
+}

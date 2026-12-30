@@ -7,6 +7,7 @@ import { ExplorationLink } from "@/components/exploration-link";
 import { ExpandableEvents } from "@/components/expandable-events";
 import { ExpandableReleaseCycles } from "@/components/expandable-release-cycles";
 import { LifecycleTimeline } from "@/components/lifecycle-timeline";
+import { advisories, publicationGroups, security } from "@/lib/security";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
@@ -49,6 +50,8 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
 
   const { technology, releaseCycles, events, sources } = record;
   const relationships = getTechnologyRelationships(technology.id);
+  const covered = technology.id === security.technologyId;
+  const publications = covered ? publicationGroups(advisories) : [];
   const historicalEvents = getTechnologyHistoricalEvents(technology.id);
 
   return (
@@ -131,9 +134,38 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
             cycles={releaseCycles}
             events={events}
             historicalEvents={historicalEvents}
+            securityEvents={publications}
             snapshotDate={dataset.generatedAt.slice(0, 10)}
             technologyName={technology.name}
           />
+        </section>
+
+        <section className="section" id="security-coverage" aria-labelledby="security-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Security / {covered ? "Partial coverage" : "Outside coverage"}</p>
+              <h2 id="security-title">{covered ? "Angular advisories" : "Security coverage"}</h2>
+            </div>
+            <p>{covered
+              ? `Only ${advisories.length} selected ${security.packageName} records are covered. The Security lane counts publications by UTC date. Compare an exact version to check each range.`
+              : `${technology.name} is outside the current sample. Its vulnerability status is unknown. Security currently covers selected ${security.packageName} advisories.`}</p>
+          </div>
+          {covered && (
+            <div className="security-publications">
+              {advisories.map(({ advisory }, index) => {
+                const date = advisory.published?.slice(0, 10);
+                const startsDay = date && date !== advisories[index - 1]?.advisory.published?.slice(0, 10);
+                return (
+                  <article key={advisory.id} id={startsDay ? `published-${date}` : undefined}>
+                    <span className="technical-label">{date ?? "Unknown date"} · {advisory.id}</span>
+                    <h3><ExplorationLink href={`/security/${advisory.id}`}>{advisory.summary ?? advisory.id}</ExplorationLink></h3>
+                    {advisory.withdrawn && <p>Withdrawn</p>}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+          <ExplorationLink className="button" href="/security">{covered ? "Compare npm versions" : "Explore Security coverage"} →</ExplorationLink>
         </section>
 
         <section className="section" id="release-cycles" aria-labelledby="release-cycles-title">

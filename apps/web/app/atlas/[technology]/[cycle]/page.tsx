@@ -6,6 +6,7 @@ import { DatasetFreshness } from "@/components/dataset-freshness";
 import { DisplayDate } from "@/components/display-date";
 import { ExpandableEvents } from "@/components/expandable-events";
 import { ExplorationLink } from "@/components/exploration-link";
+import { security } from "@/lib/security";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SupportPolicy } from "@/components/support-policy";
@@ -95,6 +96,14 @@ export default async function ReleaseCyclePage({ params }: ReleaseCyclePageProps
           </div>
           <DatasetFreshness generatedAt={dataset.generatedAt} />
         </header>
+
+        {technology.id === security.technologyId && (
+          <aside className="cycle-security">
+            <strong>Partial coverage · {security.packageName}</strong>
+            <span>Versions within a release cycle can differ. Compare an exact version against the sample.</span>
+            <ExplorationLink href="/security">Check version ranges →</ExplorationLink>
+          </aside>
+        )}
 
         <section className="section" aria-labelledby="cycle-support-title">
           <div className="section-heading">

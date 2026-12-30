@@ -41,6 +41,12 @@ export default function ResourcesPage() {
           </div>
           <div className="resource-grid">
             <article>
+              <span>Security · v0.3</span>
+              <h3>Angular advisories</h3>
+              <p>Selected npm ranges, fixed versions, severity and record-level attribution under CC BY 4.0.</p>
+              <div><a href="/security/advisories.json">JSON</a><a href="/security">Explorer</a></div>
+            </article>
+            <article>
               <span>Complete catalog</span>
               <h3>All technologies</h3>
               <p>One snapshot containing every technology, release cycle, milestone, and source.</p>

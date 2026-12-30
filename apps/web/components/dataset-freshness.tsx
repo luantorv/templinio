@@ -32,7 +32,7 @@ export function DatasetFreshness({ generatedAt }: DatasetFreshnessProps) {
   return (
     <p className="freshness-notice" role="status">
       <strong>Freshness warning.</strong> This snapshot is {ageInDays} days old. Check its sources
-      before relying on recent lifecycle changes.
+      before relying on recent changes.
     </p>
   );
 }
