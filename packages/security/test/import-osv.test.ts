@@ -4,10 +4,13 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { importOsvPilot } from "../src/import-osv";
+import { importSelectedAdvisory, publishSecurity } from "../src/import-osv";
 import { matchNpmAdvisory, osvAdvisorySchema } from "../src/index";
 
-// Synthetic evidence under the pinned identity. Tests never request upstream data.
+import { selectedIds, sourceFor, securitySnapshotSchema } from "../src/snapshot";
+
+// Synthetic evidence under a pinned identity. Tests never request upstream data.
+
 const id = "GHSA-prjf-86w9-mfqv";
 const source = "https://github.com/github/advisory-database/blob/main/advisories/" +
   `github-reviewed/2026/02/${id}/${id}.json`;
@@ -24,7 +27,7 @@ const record = {
   affected: [entry],
 };
 
-describe("bounded OSV pilot", () => {
+describe("bounded OSV import", () => {
   let directory: string;
   let destination: string;
   const request = vi.fn<typeof fetch>();
@@ -45,7 +48,7 @@ describe("bounded OSV pilot", () => {
 
   it("fetches only the pinned ID and replaces the snapshot with attributed, usable data", async () => {
     request.mockResolvedValue(Response.json(record));
-    expect(await importOsvPilot(directory)).toBe(destination);
+    expect(await importSelectedAdvisory(directory, id)).toBe(destination);
     expect(request).toHaveBeenCalledExactlyOnceWith(
       `https://api.osv.dev/v1/vulns/${id}`,
       expect.objectContaining({ redirect: "error" }),
@@ -70,7 +73,7 @@ describe("bounded OSV pilot", () => {
   it("replaces stale affected evidence on withdrawal even if the package list is cleared", async () => {
     const withdrawn = "2026-10-01T00:00:00Z";
     request.mockResolvedValue(Response.json({ ...record, withdrawn, affected: [] }));
-    await importOsvPilot(directory);
+    await importSelectedAdvisory(directory, id);
     const { advisory } = JSON.parse(await readFile(destination, "utf8"));
     expect(matchNpmAdvisory("@angular/core", "0.0.1-test", advisory)).toBe("withdrawn");
   });
@@ -85,13 +88,13 @@ describe("bounded OSV pilot", () => {
     { modified: "missing" },
   ])("rejects mismatched or malformed provenance and data %j", async (fields) => {
     request.mockResolvedValue(Response.json({ ...record, ...fields }));
-    await expect(importOsvPilot(directory)).rejects.toThrow();
+    await expect(importSelectedAdvisory(directory, id)).rejects.toThrow();
     expect(await readFile(destination, "utf8")).toBe("previous");
   });
 
   it.each([404, 429, 503])("stops on HTTP %i without retrying", async (status) => {
     request.mockResolvedValue(new Response(null, { status }));
-    await expect(importOsvPilot(directory)).rejects.toThrow(`HTTP ${status}`);
+    await expect(importSelectedAdvisory(directory, id)).rejects.toThrow(`HTTP ${status}`);
     expect(request).toHaveBeenCalledTimes(1);
     expect(await readFile(destination, "utf8")).toBe("previous");
   });
@@ -104,8 +107,33 @@ describe("bounded OSV pilot", () => {
       },
     });
     request.mockResolvedValue(new Response(stream, { headers: { "Content-Type": "application/json" } }));
-    await expect(importOsvPilot(directory)).rejects.toThrow("512 KiB");
+    await expect(importSelectedAdvisory(directory, id)).rejects.toThrow("512 KiB");
     expect(await readFile(destination, "utf8")).toBe("previous");
+  });
+
+  it("publishes only a complete selection and preserves the previous aggregate on failure", async () => {
+    for (const candidate of selectedIds) {
+      const { upstream } = sourceFor(candidate);
+      request.mockResolvedValue(Response.json({
+        ...record,
+        id: candidate,
+        database_specific: { github_reviewed: true, severity: "HIGH" },
+        affected: [{ ...entry, database_specific: { source: upstream } }],
+      }));
+      await importSelectedAdvisory(directory, candidate);
+    }
+    const published = await publishSecurity(directory, directory);
+    const previous = await readFile(published, "utf8");
+    const snapshot = securitySnapshotSchema.parse(JSON.parse(previous));
+    expect(snapshot.records.map(({ advisory }) => advisory.id)).toEqual(selectedIds);
+    expect(snapshot.records[0].githubSeverity).toBe("HIGH");
+    const last = join(directory, `${selectedIds.at(-1)}.json`);
+    await writeFile(last, JSON.stringify(snapshot.records[0]));
+    await expect(publishSecurity(directory, directory)).rejects.toThrow();
+    expect(await readFile(published, "utf8")).toBe(previous);
+    await rm(last);
+    await expect(publishSecurity(directory, directory)).rejects.toThrow();
+    expect(await readFile(published, "utf8")).toBe(previous);
   });
 
   it("aborts a stalled download after ten seconds", async () => {
@@ -114,7 +142,7 @@ describe("bounded OSV pilot", () => {
       const signal = options!.signal!;
       signal.addEventListener("abort", () => reject(signal.reason));
     }));
-    const failure = expect(importOsvPilot(directory)).rejects.toThrow(/abort/i);
+    const failure = expect(importSelectedAdvisory(directory, id)).rejects.toThrow(/abort/i);
     await vi.advanceTimersByTimeAsync(10_000);
     await failure;
     expect(await readFile(destination, "utf8")).toBe("previous");

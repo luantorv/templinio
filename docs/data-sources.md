@@ -41,21 +41,21 @@ References:
 
 ## GitHub Advisory Database via OSV.dev
 
-The Security pilot accepts one [GitHub-reviewed Angular advisory](https://github.com/advisories/GHSA-prjf-86w9-mfqv)
+Security publishes a curated sample of four [GitHub-reviewed advisories](https://github.com/advisories)
 for the npm package `@angular/core`. GitHub distributes its advisory database under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution and adaptation require
 credit, a license link, retention of applicable notices and an indication of changes. GitHub accepts
 a link to the individual record for attribution. OSV.dev lists different licenses by provider.
 Review the source and its notices separately before extending this selection.
 
-The local JSON carries the GitHub Advisory Database credit, advisory and upstream file links,
+Each public record carries the GitHub Advisory Database credit, advisory and upstream file links,
 OSV API endpoint, UTC retrieval time, license and modification notice. OSV may enrich records.
 Templinio selects fields, sorts and deduplicates aliases and omits the detailed narrative.
-External references retain their own terms. Keep the attribution with any future public output
-and review its retained fields and notices before publication.
+External references retain their own terms. Keep attribution with any redistributed records. The GitHub rating comes from
+`database_specific.severity` and is separate from source-supplied CVSS vectors.
 
-`npm run etl:security` uses Node.js 24 to make a single server-side GET to
-`https://api.osv.dev/v1/vulns/GHSA-prjf-86w9-mfqv`. OSV currently documents no rate limit.
+`npm run etl:security` uses Node.js 24 to fetch the four pinned IDs sequentially, once each,
+from `https://api.osv.dev/v1/vulns/{id}`. OSV currently documents no rate limit.
 The importer allows ten seconds including body transfer, caps decoded data at 512 KiB, and
 rejects redirects. Any status other than 200, including 404, 429 and 5xx, ends the run without
 retry. The browser and CI make zero OSV requests. The pilot uses a local file between manual
@@ -66,8 +66,12 @@ on every affected entry. The modification date comes from OSV and the retrieval 
 local clock. A missing publication date remains unknown. A withdrawn advisory can replace the
 active snapshot even when its affected list is empty. A failed fetch or validation leaves the
 previous file intact. A successful run atomically replaces only the selected file in
-`data/security-local/`, outside the published site. To retire the pilot, remove its command,
-importer and local JSON. Offline tests use synthetic evidence under the pinned identifier.
+`data/security-local/`, outside the published site. Review the staged files before running `npm run security:publish` offline.
+This validates the exact selection, package and attribution, then atomically replaces
+`apps/web/public/security/advisories.json`. A failed refresh can leave a mixture of retrieval dates
+in staging. Re-run the fetch before publishing. Each record retains its own timestamp.
+To remove coverage, edit the selection in `packages/security/src/snapshot.ts`, remove the local
+file, regenerate the aggregate and review the diff. Tests use synthetic and committed data offline.
 
 References:
 

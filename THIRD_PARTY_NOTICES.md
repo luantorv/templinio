@@ -6,9 +6,11 @@ their own licenses.
 ## Data
 
 - **GitHub Advisory Database**, via OSV.dev — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  The local [Angular pilot](https://github.com/advisories/GHSA-prjf-86w9-mfqv) retains selected
-  fields from the OSV-enriched record and normalizes aliases. Attribution and the original record
-  link travel with the local snapshot.
+  [Angular advisories](https://github.com/advisories) are enriched by OSV.dev and normalized
+  by Templinio. We select fields and normalize aliases. Each record in the
+  [published dataset](apps/web/public/security/advisories.json) credits its provider and links to
+  the original advisory, the upstream file and the license. External links carry their own terms.
+
 
 - **endoflife.date API response and project data** — MIT License; source:
   <https://github.com/endoflife-date/endoflife.date>. Each published snapshot also carries its

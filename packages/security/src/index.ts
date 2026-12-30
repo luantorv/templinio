@@ -5,6 +5,8 @@ import { osvTimestamp } from "./osv";
 
 export { osvAdvisorySchema, type SecurityAdvisory } from "./osv";
 
+export { securitySnapshotSchema, type SecurityRecord } from "./snapshot";
+
 export type RangeMatch = "confirmed" | "potential" | "not_affected" | "unknown";
 
 function exactVersion(value: unknown): SemVer | null {

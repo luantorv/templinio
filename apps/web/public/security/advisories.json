@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "0.3.0",
+  "technologyId": "angular",
+  "packageName": "@angular/core",
+  "records": [
+    {
+      "source": {
+        "provider": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-prjf-86w9-mfqv",
+        "upstream": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/02/GHSA-prjf-86w9-mfqv/GHSA-prjf-86w9-mfqv.json",
+        "via": "https://api.osv.dev/v1/vulns/GHSA-prjf-86w9-mfqv",
+        "retrievedAt": "2026-12-30T12:39:02.229Z",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "OSV.dev enrichment and Templinio field selection, alias sorting and deduplication."
+      },
+      "githubSeverity": "HIGH",
+      "advisory": {
+        "id": "GHSA-prjf-86w9-mfqv",
+        "aliases": [
+          "CVE-2026-27970"
+        ],
+        "modified": "2026-09-10T03:50:59.526027948Z",
+        "published": "2026-02-27T18:33:16Z",
+        "summary": "Angular i18n vulnerable to Cross-Site Scripting",
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "21.2.0-next.0"
+                  },
+                  {
+                    "fixed": "21.2.0"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "21.0.0-next.0"
+                  },
+                  {
+                    "fixed": "21.1.6"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "20.0.0-next.0"
+                  },
+                  {
+                    "fixed": "20.3.17"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "19.0.0-next.0"
+                  },
+                  {
+                    "fixed": "19.2.19"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "last_affected": "18.2.14"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          }
+        ],
+        "references": [
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/security/advisories/GHSA-prjf-86w9-mfqv"
+          },
+          {
+            "type": "ADVISORY",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27970"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/pull/67183"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/306f367899dfc2e04238fecd3455547b5d54075d"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/7d58b798c626bb0e4e5f89ca8affdce4f352b232"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/b85830953281ff3a1a77bbfe69019d352d509c93"
+          },
+          {
+            "type": "WEB",
+            "url": "https://angular.dev/best-practices/security#enforcing-trusted-types"
+          },
+          {
+            "type": "WEB",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API"
+          },
+          {
+            "type": "WEB",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+          },
+          {
+            "type": "WEB",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+          },
+          {
+            "type": "PACKAGE",
+            "url": "https://github.com/angular/angular"
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "provider": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-692r-grfm-v8x7",
+        "upstream": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/06/GHSA-692r-grfm-v8x7/GHSA-692r-grfm-v8x7.json",
+        "via": "https://api.osv.dev/v1/vulns/GHSA-692r-grfm-v8x7",
+        "retrievedAt": "2026-12-30T12:39:02.515Z",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "OSV.dev enrichment and Templinio field selection, alias sorting and deduplication."
+      },
+      "githubSeverity": "MODERATE",
+      "advisory": {
+        "id": "GHSA-692r-grfm-v8x7",
+        "aliases": [
+          "CVE-2026-52725"
+        ],
+        "modified": "2026-09-10T03:50:48.470910954Z",
+        "published": "2026-06-15T16:51:35Z",
+        "summary": "@angular/core: Angular Template and Dynamic Component Namespace Bypass leading to Cross-Site Scripting (XSS)",
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "21.0.0-next.0"
+                  },
+                  {
+                    "fixed": "21.2.15"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "22.0.0-next.0"
+                  },
+                  {
+                    "fixed": "22.0.0-rc.2"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "19.0.0-next.0"
+                  },
+                  {
+                    "fixed": "19.2.23"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "last_affected": "18.2.14"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "20.0.0-next.0"
+                  },
+                  {
+                    "fixed": "20.3.22"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          }
+        ],
+        "references": [
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/security/advisories/GHSA-692r-grfm-v8x7"
+          },
+          {
+            "type": "ADVISORY",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52725"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/pull/68686"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/pull/68713"
+          },
+          {
+            "type": "PACKAGE",
+            "url": "https://github.com/angular/angular"
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "provider": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-c75v-2vq8-878f",
+        "upstream": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/05/GHSA-c75v-2vq8-878f/GHSA-c75v-2vq8-878f.json",
+        "via": "https://api.osv.dev/v1/vulns/GHSA-c75v-2vq8-878f",
+        "retrievedAt": "2026-12-30T12:39:02.768Z",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "OSV.dev enrichment and Templinio field selection, alias sorting and deduplication."
+      },
+      "githubSeverity": "MODERATE",
+      "advisory": {
+        "id": "GHSA-c75v-2vq8-878f",
+        "aliases": [
+          "CVE-2021-4231"
+        ],
+        "modified": "2026-09-10T03:49:21.863578485Z",
+        "published": "2022-05-27T00:01:08Z",
+        "summary": "Angular vulnerable to Cross-site Scripting",
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "11.0.0"
+                  },
+                  {
+                    "fixed": "11.0.5"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "11.1.0-next.0"
+                  },
+                  {
+                    "fixed": "11.1.0-next.3"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "10.2.5"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          }
+        ],
+        "references": [
+          {
+            "type": "ADVISORY",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-4231"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/issues/40136"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/0aa220bc0000fc4d1651ec388975bbf5baa1da36"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/47d9b6d72dab9d60c96bc1c3604219f6385649ea"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/ba8da742e3b243e8f43d4c63aa842b44e14f2b09"
+          },
+          {
+            "type": "PACKAGE",
+            "url": "https://github.com/angular/angular"
+          },
+          {
+            "type": "WEB",
+            "url": "https://security.snyk.io/vuln/SNYK-JS-ANGULARCORE-1070902"
+          },
+          {
+            "type": "WEB",
+            "url": "https://vuldb.com/?id.181356"
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "provider": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-rgjc-h3x7-9mwg",
+        "upstream": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/06/GHSA-rgjc-h3x7-9mwg/GHSA-rgjc-h3x7-9mwg.json",
+        "via": "https://api.osv.dev/v1/vulns/GHSA-rgjc-h3x7-9mwg",
+        "retrievedAt": "2026-12-30T12:39:03.024Z",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "OSV.dev enrichment and Templinio field selection, alias sorting and deduplication."
+      },
+      "githubSeverity": "HIGH",
+      "advisory": {
+        "id": "GHSA-rgjc-h3x7-9mwg",
+        "aliases": [
+          "CVE-2026-54267"
+        ],
+        "modified": "2026-09-10T03:50:50.394914511Z",
+        "published": "2026-06-15T15:16:18Z",
+        "summary": "Angular Client Hydration DOM Clobbering & Response-Cache Poisoning",
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "22.0.0-next.0"
+                  },
+                  {
+                    "fixed": "22.0.1"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "21.0.0-next.0"
+                  },
+                  {
+                    "fixed": "21.2.17"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "20.0.0-next.0"
+                  },
+                  {
+                    "fixed": "20.3.25"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "@angular/core",
+              "purl": "pkg:npm/%40angular/core"
+            },
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "last_affected": "19.2.25"
+                  }
+                ]
+              }
+            ],
+            "versions": [],
+            "severity": []
+          }
+        ],
+        "references": [
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/security/advisories/GHSA-rgjc-h3x7-9mwg"
+          },
+          {
+            "type": "ADVISORY",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54267"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/pull/69064"
+          },
+          {
+            "type": "WEB",
+            "url": "https://github.com/angular/angular/commit/6bde84fa8e6a5770b54040fbbc9bf10d5d0386fa"
+          },
+          {
+            "type": "PACKAGE",
+            "url": "https://github.com/angular/angular"
+          }
+        ]
+      }
+    }
+  ]
+}

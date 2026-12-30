@@ -45,7 +45,8 @@ Useful commands:
 ```sh
 npm run etl:fixture  # rebuild the stable domain fixture from its recorded API response
 npm run etl:catalog  # fetch and publish the configured 15-product Atlas catalog
-npm run etl:security # refresh the single local Angular advisory pilot (Node.js 24)
+npm run etl:security # fetch the four selected Angular records locally (Node.js 24)
+npm run security:publish # validate and atomically replace the reviewed advisory snapshot
 npm run constellation:publish  # validate and publish curated relations and historical events
 npm run validate:data
 npm run build        # static output: apps/web/out
@@ -56,9 +57,9 @@ validates every product and the aggregate before publishing individual JSON and 
 then replaces `catalog.json` last so the site keeps its previous valid snapshot if an earlier
 step fails.
 
-The optional [Security pilot](docs/data-sources.md#github-advisory-database-via-osvdev) writes
-one normalized, attributed record under `data/security-local/`. The directory is ignored by Git
-and outside the static export. Tests use synthetic data and run offline.
+The [Security refresh](docs/data-sources.md#github-advisory-database-via-osvdev) stages records
+in the ignored `data/security-local/` directory. Review the complete batch before publishing.
+Builds and tests read the committed snapshot offline.
 
 ## Repository map
 
