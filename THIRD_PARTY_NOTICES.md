@@ -21,6 +21,7 @@ The npm packages include their complete license texts in the installed dependenc
 
 - Next.js and React — MIT License.
 - Zod — MIT License.
+- node-semver — ISC License.
 
 Transitive dependency notices can be inspected from the pinned `package-lock.json`. This file is
 not a replacement for the license files shipped with those dependencies.

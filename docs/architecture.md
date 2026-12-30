@@ -72,6 +72,25 @@ accessible evidence list for every filtered edge, bounded one- or two-hop traver
 shareable selections. Historical context remains separate from lifecycle support events. No
 graph traversal is interpreted as an additional claim or as a resolved package dependency.
 
+## Security range comparison
+
+`@templinio/security` compares an npm version with the `ranges` of one OSV affected package
+after the caller has checked its identity. It uses [OSV events](https://ossf.github.io/osv-schema/#evaluation)
+and [SemVer precedence](https://semver.org/#spec-item-11), including prereleases. Each supported
+range consists of alternating introductions and optional closures in version order.
+
+| Result | Evidence from the supplied ranges |
+| --- | --- |
+| `confirmed` | An exact version falls inside at least one supported interval. |
+| `not_affected` | Every range can be evaluated and excludes the exact version. |
+| `potential` | An npm constraint is unresolved or a GIT or ECOSYSTEM range needs another comparator. |
+| `unknown` | Evidence is missing, malformed, ambiguous or beyond the comparator's numeric precision. |
+
+A positive interval takes precedence over incomplete evidence. Otherwise unknown evidence takes
+precedence over potential matches. Callers must also check explicit OSV version lists and withdrawal
+status before drawing conclusions about an advisory. Range membership alone establishes neither
+exploitability nor whether a fix has been installed.
+
 ## Shareable exploration
 
 The catalog, technology timelines, release-cycle pages, and Constellation carry exploration state
